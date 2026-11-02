@@ -1,0 +1,41 @@
+namespace Cafe.Models.Entities;
+
+/// <summary>İndirim kuponu. Oran 0 ile 1 arasındadır (örn. 0.10 = %10).</summary>
+public class Kupon
+{
+    private string _kod = string.Empty;
+    private decimal _oran;
+
+    public int Id { get; set; }
+
+    /// <summary>Kupon kodu (benzersiz olacak). Büyük harfe çevrilip saklanır.</summary>
+    public string Kod
+    {
+        get => _kod;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Kupon kodu boş olamaz.", nameof(value));
+            _kod = value.Trim().ToUpperInvariant();
+        }
+    }
+
+    /// <summary>İndirim oranı; 0'dan büyük, en fazla 1 olmalı.</summary>
+    public decimal Oran
+    {
+        get => _oran;
+        set
+        {
+            if (value <= 0 || value > 1)
+                throw new ArgumentOutOfRangeException(nameof(value), "Kupon oranı 0 ile 1 arasında olmalı (örn. 0.10 = %10).");
+            _oran = value;
+        }
+    }
+
+    public DateTime BitisTarihi { get; set; }
+
+    public bool Aktif { get; set; } = true;
+
+    /// <summary>Kupon aktifse ve bitiş tarihi geçmediyse geçerlidir.</summary>
+    public bool GecerliMi(DateTime simdi) => Aktif && simdi.Date <= BitisTarihi.Date;
+}
