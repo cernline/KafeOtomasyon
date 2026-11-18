@@ -19,10 +19,29 @@ Nesne Tabanlı Programlama dersi dönem projesi. Küçük bir kafenin sipariş, 
 | `Cafe.Business` | İş kuralları ve servisler |
 | `Cafe.Tests` | Birim testleri |
 
+Veritabanı tabloları ve ilişkileri için: [docs/er-semasi.md](docs/er-semasi.md)
+
 ## Kurulum ve çalıştırma
 
-Bu bölüm proje ilerledikçe doldurulacak.
+Gerekenler: .NET 10 SDK.
+
+```
+dotnet build
+dotnet test
+```
+
+Veritabanı dosyası repoda yoktur. Uygulama ilk açıldığında kullanıcının `AppData\Local\KafeOtomasyon` klasöründe kendiliğinden oluşturulur ve örnek veriler (menü, masalar, stok) yüklenir.
+
+Arayüz eklendiğinde bu bölüme çalıştırma adımları da yazılacak.
 
 ## Durum
 
 Geliştirme aşamasında.
+
+- [x] Veri sınıfları ve veritabanı şeması (12 tablo)
+- [x] Başlangıç verisi
+- [x] Ortak veri erişimi (`Repository<T>`) ve silme / pasifleştirme kuralı (`CrudController<T>`)
+- [ ] Sipariş, stok, indirim ve ödeme servisleri
+- [ ] DevExpress arayüzü
+- [ ] Raporlar
+- [ ] Yapay zeka özellikleri
