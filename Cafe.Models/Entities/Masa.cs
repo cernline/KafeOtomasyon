@@ -1,9 +1,10 @@
+using Cafe.Models.Interfaces;
 using Cafe.Models.Enums;
 
 namespace Cafe.Models.Entities;
 
 /// <summary>Kafedeki bir masa. Durumu yalnızca SiparisServisi tarafından güncellenir.</summary>
-public class Masa
+public class Masa : IPasiflestirilebilir
 {
     private int _no;
     private int _kapasite;

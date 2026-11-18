@@ -1,7 +1,9 @@
+using Cafe.Models.Interfaces;
+
 namespace Cafe.Models.Entities;
 
 /// <summary>Ürünlerin gruplandığı kategori (örn. Sıcak İçecekler, Tatlılar).</summary>
-public class Kategori
+public class Kategori : IPasiflestirilebilir
 {
     private string _ad = string.Empty;
 

@@ -1,3 +1,4 @@
+using Cafe.Models.Interfaces;
 using Cafe.Models.Enums;
 
 namespace Cafe.Models.Entities;
@@ -6,7 +7,7 @@ namespace Cafe.Models.Entities;
 /// Satılan ürünlerin soyut temel sınıfı. Doğrudan oluşturulamaz;
 /// Icecek, Yemek ve Tatli alt sınıfları kullanılır.
 /// </summary>
-public abstract class Urun
+public abstract class Urun : IPasiflestirilebilir
 {
     private string _ad = string.Empty;
     private decimal _fiyat;

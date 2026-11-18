@@ -1,7 +1,9 @@
+using Cafe.Models.Interfaces;
+
 namespace Cafe.Models.Entities;
 
 /// <summary>Siparişi alan kafe çalışanı.</summary>
-public class Personel
+public class Personel : IPasiflestirilebilir
 {
     private string _ad = string.Empty;
     private string _rol = string.Empty;

@@ -1,7 +1,9 @@
+using Cafe.Models.Interfaces;
+
 namespace Cafe.Models.Entities;
 
 /// <summary>Kayıtlı müşteri. Siparişlerde isteğe bağlı olarak kullanılır.</summary>
-public class Musteri
+public class Musteri : IPasiflestirilebilir
 {
     private string _ad = string.Empty;
     private string? _telefon;

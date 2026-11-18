@@ -1,9 +1,10 @@
+using Cafe.Models.Interfaces;
 using Cafe.Models.Exceptions;
 
 namespace Cafe.Models.Entities;
 
 /// <summary>Reçetelerde kullanılan ve stoğu takip edilen hammadde (süt, kahve çekirdeği vb.).</summary>
-public class Malzeme
+public class Malzeme : IPasiflestirilebilir
 {
     private string _ad = string.Empty;
 

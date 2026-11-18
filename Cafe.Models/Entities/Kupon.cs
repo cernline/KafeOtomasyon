@@ -1,7 +1,9 @@
+using Cafe.Models.Interfaces;
+
 namespace Cafe.Models.Entities;
 
 /// <summary>İndirim kuponu. Oran 0 ile 1 arasındadır (örn. 0.10 = %10).</summary>
-public class Kupon
+public class Kupon : IPasiflestirilebilir
 {
     private string _kod = string.Empty;
     private decimal _oran;
