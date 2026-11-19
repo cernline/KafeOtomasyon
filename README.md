@@ -41,7 +41,7 @@ Geliştirme aşamasında.
 - [x] Veri sınıfları ve veritabanı şeması (12 tablo)
 - [x] Başlangıç verisi
 - [x] Ortak veri erişimi (`Repository<T>`) ve silme / pasifleştirme kuralı (`CrudController<T>`)
-- [ ] Sipariş, stok, indirim ve ödeme servisleri
+- [x] Sipariş, stok, indirim ve ödeme servisleri
 - [ ] DevExpress arayüzü
 - [ ] Raporlar
 - [ ] Yapay zeka özellikleri
