@@ -96,9 +96,14 @@ public partial class AnaForm : RibbonForm
 
     private void tileControlMasalar_ItemClick(object sender, TileItemEventArgs e)
     {
-        // Sipariş ekranı bir sonraki adımda eklenecek.
-        XtraMessageBox.Show($"{e.Item.Elements[0].Text} seçildi. Sipariş ekranı henüz hazır değil.",
-            "Masa", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        int masaId = (int)e.Item.Tag;
+        using (var form = new SiparisForm(masaId))
+        {
+            form.ShowDialog(this);
+        }
+
+        // Sipariş ekranında masa dolmuş ya da boşalmış olabilir.
+        MasaPlaniniYukle();
     }
 
     private void barButtonMasaPlaniYenile_ItemClick(object sender, ItemClickEventArgs e)
