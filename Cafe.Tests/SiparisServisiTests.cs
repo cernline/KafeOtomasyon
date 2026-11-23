@@ -234,6 +234,18 @@ public class SiparisServisiTests : IDisposable
         Assert.Equal(100, siparis.Toplam);
     }
 
+    [Fact]
+    public void Turkce_Buyuk_I_Ile_Yazilan_Kupon_Da_Kabul_Edilir()
+    {
+        // Türkçe klavyede "i" büyütülünce "İ" oluyor; kod yine bulunmalı.
+        Siparis siparis = _servis.SiparisAc(_masaId, _personelId);
+        _servis.KalemEkle(siparis.Id, UrunId("Americano"), 1);
+
+        _servis.KuponUygula(siparis.Id, "HOSGELDİN10");
+
+        Assert.Equal(90, siparis.Toplam);
+    }
+
     // ---- Hesap isteme ----
 
     [Fact]
