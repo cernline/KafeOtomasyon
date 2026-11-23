@@ -1,16 +1,27 @@
+using DevExpress.XtraEditors;
+
 namespace Cafe.UI;
 
-static class Program
+internal static class Program
 {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
     [STAThread]
     static void Main()
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form1());
-    }    
+        WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 9.75f);
+
+        try
+        {
+            Uygulama.Baslat();
+        }
+        catch (Exception ex)
+        {
+            XtraMessageBox.Show(
+                "Uygulama başlatılamadı. Veritabanı ya da ayar dosyası okunamadı.\n\n" + ex.Message,
+                "Başlatma Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return;
+        }
+
+        Application.Run(new AnaForm());
+    }
 }

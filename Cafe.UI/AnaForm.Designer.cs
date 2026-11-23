@@ -1,0 +1,153 @@
+namespace Cafe.UI;
+
+partial class AnaForm
+{
+    private System.ComponentModel.IContainer components = null;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && (components != null))
+        {
+            components.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    #region Windows Form Designer generated code
+
+    private void InitializeComponent()
+    {
+        ribbonControl = new DevExpress.XtraBars.Ribbon.RibbonControl();
+        barButtonMasaPlaniYenile = new DevExpress.XtraBars.BarButtonItem();
+        barButtonKategoriler = new DevExpress.XtraBars.BarButtonItem();
+        barStaticDurum = new DevExpress.XtraBars.BarStaticItem();
+        ribbonPageIslemler = new DevExpress.XtraBars.Ribbon.RibbonPage();
+        ribbonPageGroupSiparis = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+        ribbonPageGroupTanimlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+        ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
+        tileControlMasalar = new DevExpress.XtraEditors.TileControl();
+        tileGroupMasalar = new DevExpress.XtraEditors.TileGroup();
+        ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
+        SuspendLayout();
+        //
+        // ribbonControl
+        //
+        ribbonControl.ExpandCollapseItem.Id = 0;
+        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
+            ribbonControl.ExpandCollapseItem,
+            barButtonMasaPlaniYenile,
+            barButtonKategoriler,
+            barStaticDurum });
+        ribbonControl.Location = new Point(0, 0);
+        ribbonControl.MaxItemId = 4;
+        ribbonControl.Name = "ribbonControl";
+        ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageIslemler });
+        ribbonControl.Size = new Size(1100, 158);
+        ribbonControl.StatusBar = ribbonStatusBar;
+        //
+        // barButtonMasaPlaniYenile
+        //
+        barButtonMasaPlaniYenile.Caption = "Masa Planını Yenile";
+        barButtonMasaPlaniYenile.Id = 1;
+        barButtonMasaPlaniYenile.ImageOptions.ImageUri.Uri = "Refresh";
+        barButtonMasaPlaniYenile.Name = "barButtonMasaPlaniYenile";
+        barButtonMasaPlaniYenile.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        barButtonMasaPlaniYenile.ItemClick += barButtonMasaPlaniYenile_ItemClick;
+        //
+        // barButtonKategoriler
+        //
+        barButtonKategoriler.Caption = "Kategoriler";
+        barButtonKategoriler.Id = 2;
+        barButtonKategoriler.ImageOptions.ImageUri.Uri = "ListBullets";
+        barButtonKategoriler.Name = "barButtonKategoriler";
+        barButtonKategoriler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        barButtonKategoriler.ItemClick += barButtonKategoriler_ItemClick;
+        //
+        // barStaticDurum
+        //
+        barStaticDurum.Caption = "Hazır";
+        barStaticDurum.Id = 3;
+        barStaticDurum.Name = "barStaticDurum";
+        //
+        // ribbonPageIslemler
+        //
+        ribbonPageIslemler.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] {
+            ribbonPageGroupSiparis,
+            ribbonPageGroupTanimlar });
+        ribbonPageIslemler.Name = "ribbonPageIslemler";
+        ribbonPageIslemler.Text = "İşlemler";
+        //
+        // ribbonPageGroupSiparis
+        //
+        ribbonPageGroupSiparis.ItemLinks.Add(barButtonMasaPlaniYenile);
+        ribbonPageGroupSiparis.Name = "ribbonPageGroupSiparis";
+        ribbonPageGroupSiparis.Text = "Sipariş";
+        //
+        // ribbonPageGroupTanimlar
+        //
+        ribbonPageGroupTanimlar.ItemLinks.Add(barButtonKategoriler);
+        ribbonPageGroupTanimlar.Name = "ribbonPageGroupTanimlar";
+        ribbonPageGroupTanimlar.Text = "Tanımlar";
+        //
+        // ribbonStatusBar
+        //
+        ribbonStatusBar.ItemLinks.Add(barStaticDurum);
+        ribbonStatusBar.Location = new Point(0, 676);
+        ribbonStatusBar.Name = "ribbonStatusBar";
+        ribbonStatusBar.Ribbon = ribbonControl;
+        ribbonStatusBar.Size = new Size(1100, 24);
+        //
+        // tileControlMasalar
+        //
+        tileControlMasalar.ColumnCount = 6;
+        tileControlMasalar.Dock = DockStyle.Fill;
+        tileControlMasalar.HorizontalContentAlignment = DevExpress.Utils.HorzAlignment.Near;
+        tileControlMasalar.Orientation = Orientation.Vertical;
+        tileControlMasalar.VerticalContentAlignment = DevExpress.Utils.VertAlignment.Top;
+        tileControlMasalar.Groups.Add(tileGroupMasalar);
+        tileControlMasalar.Location = new Point(0, 158);
+        tileControlMasalar.MaxId = 1;
+        tileControlMasalar.Name = "tileControlMasalar";
+        tileControlMasalar.Size = new Size(1100, 518);
+        tileControlMasalar.TabIndex = 1;
+        tileControlMasalar.Text = "Masa Planı";
+        tileControlMasalar.ItemClick += tileControlMasalar_ItemClick;
+        //
+        // tileGroupMasalar
+        //
+        tileGroupMasalar.Name = "tileGroupMasalar";
+        tileGroupMasalar.Text = "Masalar";
+        //
+        // AnaForm
+        //
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        ClientSize = new Size(1100, 700);
+        Controls.Add(tileControlMasalar);
+        Controls.Add(ribbonStatusBar);
+        Controls.Add(ribbonControl);
+        Name = "AnaForm";
+        Ribbon = ribbonControl;
+        StartPosition = FormStartPosition.CenterScreen;
+        StatusBar = ribbonStatusBar;
+        Text = "Kafe Otomasyon";
+        WindowState = FormWindowState.Maximized;
+        Load += AnaForm_Load;
+        ((System.ComponentModel.ISupportInitialize)ribbonControl).EndInit();
+        ResumeLayout(false);
+        PerformLayout();
+    }
+
+    #endregion
+
+    private DevExpress.XtraBars.Ribbon.RibbonControl ribbonControl;
+    private DevExpress.XtraBars.BarButtonItem barButtonMasaPlaniYenile;
+    private DevExpress.XtraBars.BarButtonItem barButtonKategoriler;
+    private DevExpress.XtraBars.BarStaticItem barStaticDurum;
+    private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageIslemler;
+    private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupSiparis;
+    private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupTanimlar;
+    private DevExpress.XtraBars.Ribbon.RibbonStatusBar ribbonStatusBar;
+    private DevExpress.XtraEditors.TileControl tileControlMasalar;
+    private DevExpress.XtraEditors.TileGroup tileGroupMasalar;
+}

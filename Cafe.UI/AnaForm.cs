@@ -1,0 +1,114 @@
+using Cafe.Models.Entities;
+using Cafe.Models.Enums;
+using Cafe.UI.Formlar;
+using DevExpress.XtraBars;
+using DevExpress.XtraBars.Ribbon;
+using DevExpress.XtraEditors;
+
+namespace Cafe.UI;
+
+/// <summary>
+/// Ana ekran: üstte Ribbon menü, ortada masa planı. Masalar duruma göre renklenir.
+/// </summary>
+public partial class AnaForm : RibbonForm
+{
+    public AnaForm()
+    {
+        InitializeComponent();
+    }
+
+    private void AnaForm_Load(object sender, EventArgs e)
+    {
+        MasaPlaniniYukle();
+    }
+
+    /// <summary>Aktif masaları veritabanından okuyup kutucuk olarak dizer.</summary>
+    public void MasaPlaniniYukle()
+    {
+        tileGroupMasalar.Items.Clear();
+
+        try
+        {
+            using var context = Uygulama.YeniContext();
+            List<Masa> masalar = context.Masalar
+                .Where(m => m.Aktif)
+                .OrderBy(m => m.No)
+                .ToList();
+
+            foreach (Masa masa in masalar)
+            {
+                tileGroupMasalar.Items.Add(MasaKutucuguOlustur(masa));
+            }
+
+            int dolu = masalar.Count(m => m.Durum != MasaDurumu.Bos);
+            barStaticDurum.Caption = $"Toplam {masalar.Count} masa, {dolu} dolu";
+        }
+        catch (Exception ex)
+        {
+            XtraMessageBox.Show("Masalar yüklenemedi.\n\n" + ex.Message, "Hata",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private static TileItem MasaKutucuguOlustur(Masa masa)
+    {
+        var kutucuk = new TileItem
+        {
+            ItemSize = TileItemSize.Medium,
+            Tag = masa.Id
+        };
+
+        kutucuk.Elements.Add(new TileItemElement
+        {
+            Text = $"Masa {masa.No}",
+            TextAlignment = TileItemContentAlignment.TopLeft
+        });
+        kutucuk.Elements.Add(new TileItemElement
+        {
+            Text = DurumMetni(masa.Durum),
+            TextAlignment = TileItemContentAlignment.BottomLeft
+        });
+        kutucuk.Elements.Add(new TileItemElement
+        {
+            Text = $"{masa.Kapasite} kişilik",
+            TextAlignment = TileItemContentAlignment.BottomRight
+        });
+
+        kutucuk.AppearanceItem.Normal.BackColor = DurumRengi(masa.Durum);
+        kutucuk.AppearanceItem.Normal.BorderColor = DurumRengi(masa.Durum);
+        kutucuk.AppearanceItem.Normal.ForeColor = Color.White;
+        return kutucuk;
+    }
+
+    private static string DurumMetni(MasaDurumu durum) => durum switch
+    {
+        MasaDurumu.Dolu => "Dolu",
+        MasaDurumu.HesapBekliyor => "Hesap bekliyor",
+        _ => "Boş"
+    };
+
+    private static Color DurumRengi(MasaDurumu durum) => durum switch
+    {
+        MasaDurumu.Dolu => Color.FromArgb(214, 69, 65),
+        MasaDurumu.HesapBekliyor => Color.FromArgb(230, 145, 30),
+        _ => Color.FromArgb(46, 150, 90)
+    };
+
+    private void tileControlMasalar_ItemClick(object sender, TileItemEventArgs e)
+    {
+        // Sipariş ekranı bir sonraki adımda eklenecek.
+        XtraMessageBox.Show($"{e.Item.Elements[0].Text} seçildi. Sipariş ekranı henüz hazır değil.",
+            "Masa", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private void barButtonMasaPlaniYenile_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        MasaPlaniniYukle();
+    }
+
+    private void barButtonKategoriler_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        using var form = new KategoriForm();
+        form.ShowDialog(this);
+    }
+}
