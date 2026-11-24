@@ -141,6 +141,7 @@ partial class UrunForm
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         spinFiyat.Properties.Increment = new decimal(new int[] { 5, 0, 0, 0 });
         spinFiyat.Properties.MaskSettings.Set("mask", "N2");
+        spinFiyat.Properties.UseMaskAsDisplayFormat = true;
         spinFiyat.Properties.MaxValue = new decimal(new int[] { 10000, 0, 0, 0 });
         spinFiyat.Size = new Size(190, 22);
         spinFiyat.TabIndex = 7;
