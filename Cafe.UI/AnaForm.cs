@@ -152,4 +152,10 @@ public partial class AnaForm : RibbonForm
         using var form = new UrunForm();
         form.ShowDialog(this);
     }
+
+    private void barButtonMalzemeler_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        using var form = new MalzemeForm();
+        form.ShowDialog(this);
+    }
 }
