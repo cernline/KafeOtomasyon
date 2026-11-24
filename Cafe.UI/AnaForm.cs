@@ -70,8 +70,9 @@ public partial class AnaForm : RibbonForm
         });
         kutucuk.Elements.Add(new TileItemElement
         {
+            // Durum yazısı uzun olabildiği için ("Hesap bekliyor") kapasite üst köşede.
             Text = $"{masa.Kapasite} kişilik",
-            TextAlignment = TileItemContentAlignment.BottomRight
+            TextAlignment = TileItemContentAlignment.TopRight
         });
 
         kutucuk.AppearanceItem.Normal.BackColor = DurumRengi(masa.Durum);
