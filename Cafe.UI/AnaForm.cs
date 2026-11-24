@@ -135,4 +135,15 @@ public partial class AnaForm : RibbonForm
         using var form = new PersonelForm();
         form.ShowDialog(this);
     }
+
+    private void barButtonMasalar_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        using (var form = new MasaForm())
+        {
+            form.ShowDialog(this);
+        }
+
+        // Masa eklenmiş ya da kaldırılmış olabilir.
+        MasaPlaniniYukle();
+    }
 }

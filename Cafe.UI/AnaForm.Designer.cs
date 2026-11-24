@@ -21,6 +21,7 @@ partial class AnaForm
         barButtonMasaPlaniYenile = new DevExpress.XtraBars.BarButtonItem();
         barButtonKategoriler = new DevExpress.XtraBars.BarButtonItem();
         barStaticDurum = new DevExpress.XtraBars.BarStaticItem();
+        barButtonMasalar = new DevExpress.XtraBars.BarButtonItem();
         barButtonPersonel = new DevExpress.XtraBars.BarButtonItem();
         barButtonMusteriler = new DevExpress.XtraBars.BarButtonItem();
         barButtonKuponlar = new DevExpress.XtraBars.BarButtonItem();
@@ -43,9 +44,10 @@ partial class AnaForm
             barStaticDurum,
             barButtonKuponlar,
             barButtonMusteriler,
-            barButtonPersonel });
+            barButtonPersonel,
+            barButtonMasalar });
         ribbonControl.Location = new Point(0, 0);
-        ribbonControl.MaxItemId = 7;
+        ribbonControl.MaxItemId = 8;
         ribbonControl.Name = "ribbonControl";
         ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageIslemler });
         ribbonControl.Size = new Size(1100, 158);
@@ -74,6 +76,15 @@ partial class AnaForm
         barStaticDurum.Caption = "Hazır";
         barStaticDurum.Id = 3;
         barStaticDurum.Name = "barStaticDurum";
+        //
+        // barButtonMasalar
+        //
+        barButtonMasalar.Caption = "Masalar";
+        barButtonMasalar.Id = 7;
+        barButtonMasalar.ImageOptions.ImageUri.Uri = "Grid";
+        barButtonMasalar.Name = "barButtonMasalar";
+        barButtonMasalar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        barButtonMasalar.ItemClick += barButtonMasalar_ItemClick;
         //
         // barButtonPersonel
         //
@@ -122,6 +133,7 @@ partial class AnaForm
         ribbonPageGroupTanimlar.ItemLinks.Add(barButtonKuponlar);
         ribbonPageGroupTanimlar.ItemLinks.Add(barButtonMusteriler);
         ribbonPageGroupTanimlar.ItemLinks.Add(barButtonPersonel);
+        ribbonPageGroupTanimlar.ItemLinks.Add(barButtonMasalar);
         ribbonPageGroupTanimlar.Name = "ribbonPageGroupTanimlar";
         ribbonPageGroupTanimlar.Text = "Tanımlar";
         //
@@ -180,6 +192,7 @@ partial class AnaForm
     private DevExpress.XtraBars.BarButtonItem barButtonMasaPlaniYenile;
     private DevExpress.XtraBars.BarButtonItem barButtonKategoriler;
     private DevExpress.XtraBars.BarStaticItem barStaticDurum;
+    private DevExpress.XtraBars.BarButtonItem barButtonMasalar;
     private DevExpress.XtraBars.BarButtonItem barButtonPersonel;
     private DevExpress.XtraBars.BarButtonItem barButtonMusteriler;
     private DevExpress.XtraBars.BarButtonItem barButtonKuponlar;
