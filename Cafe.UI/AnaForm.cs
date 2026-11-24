@@ -129,4 +129,10 @@ public partial class AnaForm : RibbonForm
         using var form = new MusteriForm();
         form.ShowDialog(this);
     }
+
+    private void barButtonPersonel_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        using var form = new PersonelForm();
+        form.ShowDialog(this);
+    }
 }
