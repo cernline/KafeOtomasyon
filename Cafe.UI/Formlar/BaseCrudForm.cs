@@ -103,7 +103,11 @@ public partial class BaseCrudForm : XtraForm
         catch (ArgumentException ex)
         {
             // Sınıflardaki doğrulamalardan gelen hatalar (örn. boş ad, geçersiz oran).
-            XtraMessageBox.Show(ex.Message, "Geçersiz Bilgi",
+            // .NET mesajın sonuna "(Parameter 'value')" ekliyor; kullanıcıya gösterilmemeli.
+            string mesaj = ex.ParamName == null
+                ? ex.Message
+                : ex.Message.Replace($" (Parameter '{ex.ParamName}')", string.Empty);
+            XtraMessageBox.Show(mesaj, "Geçersiz Bilgi",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         catch (Exception ex)
