@@ -68,6 +68,11 @@ public partial class SiparisForm : XtraForm
         lookUpPersonel.Properties.ValueMember = "Id";
         lookUpPersonel.Properties.PopulateColumns();
         lookUpPersonel.Properties.Columns["Id"].Visible = false;
+
+        // Her seferinde seçmek zorunda kalınmasın diye ilk garson hazır seçili gelir.
+        var personeller = _context.Personeller.Where(p => p.Aktif).OrderBy(p => p.Ad).ToList();
+        if (personeller.Count > 0)
+            lookUpPersonel.EditValue = personeller[0].Id;
     }
 
     private void UrunleriYukle()
@@ -139,13 +144,19 @@ public partial class SiparisForm : XtraForm
         string kupon = _siparis.Kupon != null ? $" ({_siparis.Kupon.Kod})" : string.Empty;
         lblToplamlar.Text =
             $"Ara toplam: {_siparis.AraToplam:N2} ₺\n" +
-            $"İndirim{kupon}: -{_siparis.Indirim:N2} ₺\n" +
+            $"İndirim{kupon}: {(_siparis.Indirim > 0 ? "-" : "")}{_siparis.Indirim:N2} ₺\n" +
             $"KDV (dahil): {_siparis.Kdv:N2} ₺\n" +
             $"Toplam: {_siparis.Toplam:N2} ₺\n" +
             $"Ödenen: {_siparis.OdenenToplam:N2} ₺";
         lblToplam.Text = $"Kalan: {_siparis.KalanTutar:N2} ₺";
 
-        string durum = _siparis.Durum == SiparisDurumu.HesapIstendi ? "Hesap istendi" : "Açık";
+        string durum = _siparis.Durum switch
+        {
+            SiparisDurumu.HesapIstendi => "Hesap istendi",
+            SiparisDurumu.Kapandi => "Kapandı",
+            SiparisDurumu.Iptal => "İptal edildi",
+            _ => "Açık"
+        };
         lblBilgi.Text = $"Sipariş #{_siparis.Id} - {durum} - açılış {_siparis.Acilis:HH:mm}" +
             $" - tahmini hazırlık {_servis.TahminiHazirlikDk(_siparis)} dk";
 
@@ -168,7 +179,7 @@ public partial class SiparisForm : XtraForm
         btnKalemCikar.Enabled = siparisVar && acik;
         btnKuponUygula.Enabled = siparisVar && !odemeVar;
         btnKuponKaldir.Enabled = siparisVar && !odemeVar && _siparis!.Kupon != null;
-        btnOdemeAl.Enabled = siparisVar && _siparis!.Kalemler.Count > 0;
+        btnOdemeAl.Enabled = siparisVar && _siparis!.Kalemler.Count > 0 && _siparis.KalanTutar > 0;
         btnIptal.Enabled = siparisVar && !odemeVar;
 
         btnHesap.Enabled = siparisVar && !odemeVar && _siparis!.Kalemler.Count > 0;
