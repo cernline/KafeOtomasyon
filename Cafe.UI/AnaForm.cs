@@ -1,3 +1,4 @@
+using Cafe.Business;
 using Cafe.Models.Entities;
 using Cafe.Models.Enums;
 using Cafe.UI.Formlar;
@@ -12,6 +13,12 @@ namespace Cafe.UI;
 /// </summary>
 public partial class AnaForm : RibbonForm
 {
+    /// <summary>
+    /// Hakkında uyarı gösterilmiş kritik malzemeler. Aynı malzeme için her siparişten
+    /// sonra tekrar uyarı çıkmasın diye tutulur; stok düzelince listeden çıkar.
+    /// </summary>
+    private readonly HashSet<int> _bildirilenKritikler = new();
+
     public AnaForm()
     {
         InitializeComponent();
@@ -20,6 +27,54 @@ public partial class AnaForm : RibbonForm
     private void AnaForm_Load(object sender, EventArgs e)
     {
         MasaPlaniniYukle();
+        KritikStokKontrol();
+    }
+
+    /// <summary>
+    /// Kritik seviyedeki malzemeleri durum çubuğuna yazar. Yeni kritik olan
+    /// malzeme varsa ekranın köşesinde uyarı gösterir.
+    /// </summary>
+    public void KritikStokKontrol()
+    {
+        try
+        {
+            using var context = Uygulama.YeniContext();
+            List<Malzeme> kritikler = new StokServisi(context).KritikStoklar();
+
+            barStaticStok.Caption = kritikler.Count == 0
+                ? "Stoklar yeterli"
+                : $"Kritik stok: {kritikler.Count} malzeme";
+
+            // Stoğu düzelen malzeme tekrar kritik olursa yeniden uyarılsın.
+            _bildirilenKritikler.RemoveWhere(id => kritikler.All(m => m.Id != id));
+
+            List<Malzeme> yeniKritikler = kritikler.Where(m => !_bildirilenKritikler.Contains(m.Id)).ToList();
+            if (yeniKritikler.Count == 0)
+                return;
+
+            foreach (Malzeme m in yeniKritikler)
+                _bildirilenKritikler.Add(m.Id);
+
+            string metin = string.Join("\n", yeniKritikler.Select(m =>
+                $"{m.Ad}: {m.StokMiktari:0.##} {m.Birim} (sınır {m.KritikSeviye:0.##})"));
+            alertControlStok.Show(this, "Kritik Stok Uyarısı", metin + "\n\nStok ekranı için tıklayın.");
+        }
+        catch (Exception ex)
+        {
+            barStaticStok.Caption = "Stok kontrol edilemedi";
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
+    }
+
+    private void alertControlStok_AlertClick(object sender, DevExpress.XtraBars.Alerter.AlertClickEventArgs e)
+    {
+        e.AlertForm.Close();
+        MalzemeEkraniniAc();
+    }
+
+    private void barStaticStok_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        MalzemeEkraniniAc();
     }
 
     /// <summary>Aktif masaları veritabanından okuyup kutucuk olarak dizer.</summary>
@@ -103,8 +158,10 @@ public partial class AnaForm : RibbonForm
             form.ShowDialog(this);
         }
 
-        // Sipariş ekranında masa dolmuş ya da boşalmış olabilir.
+        // Sipariş ekranında masa dolmuş ya da boşalmış olabilir,
+        // satılan ürünler de stoğu düşürmüş olabilir.
         MasaPlaniniYukle();
+        KritikStokKontrol();
     }
 
     private void barButtonMasaPlaniYenile_ItemClick(object sender, ItemClickEventArgs e)
@@ -155,7 +212,17 @@ public partial class AnaForm : RibbonForm
 
     private void barButtonMalzemeler_ItemClick(object sender, ItemClickEventArgs e)
     {
-        using var form = new MalzemeForm();
-        form.ShowDialog(this);
+        MalzemeEkraniniAc();
+    }
+
+    private void MalzemeEkraniniAc()
+    {
+        using (var form = new MalzemeForm())
+        {
+            form.ShowDialog(this);
+        }
+
+        // Stok girişi yapılmış ya da fire yazılmış olabilir.
+        KritikStokKontrol();
     }
 }

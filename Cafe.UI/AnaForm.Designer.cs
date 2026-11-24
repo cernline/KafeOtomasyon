@@ -17,10 +17,12 @@ partial class AnaForm
 
     private void InitializeComponent()
     {
+        components = new System.ComponentModel.Container();
         ribbonControl = new DevExpress.XtraBars.Ribbon.RibbonControl();
         barButtonMasaPlaniYenile = new DevExpress.XtraBars.BarButtonItem();
         barButtonKategoriler = new DevExpress.XtraBars.BarButtonItem();
         barStaticDurum = new DevExpress.XtraBars.BarStaticItem();
+        barStaticStok = new DevExpress.XtraBars.BarStaticItem();
         barButtonMalzemeler = new DevExpress.XtraBars.BarButtonItem();
         barButtonUrunler = new DevExpress.XtraBars.BarButtonItem();
         barButtonMasalar = new DevExpress.XtraBars.BarButtonItem();
@@ -33,6 +35,7 @@ partial class AnaForm
         ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
         tileControlMasalar = new DevExpress.XtraEditors.TileControl();
         tileGroupMasalar = new DevExpress.XtraEditors.TileGroup();
+        alertControlStok = new DevExpress.XtraBars.Alerter.AlertControl(components);
         ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
         SuspendLayout();
         //
@@ -49,9 +52,10 @@ partial class AnaForm
             barButtonPersonel,
             barButtonMasalar,
             barButtonUrunler,
-            barButtonMalzemeler });
+            barButtonMalzemeler,
+            barStaticStok });
         ribbonControl.Location = new Point(0, 0);
-        ribbonControl.MaxItemId = 10;
+        ribbonControl.MaxItemId = 11;
         ribbonControl.Name = "ribbonControl";
         ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageIslemler });
         ribbonControl.Size = new Size(1100, 158);
@@ -80,6 +84,13 @@ partial class AnaForm
         barStaticDurum.Caption = "Hazır";
         barStaticDurum.Id = 3;
         barStaticDurum.Name = "barStaticDurum";
+        //
+        // barStaticStok
+        //
+        barStaticStok.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
+        barStaticStok.Id = 10;
+        barStaticStok.Name = "barStaticStok";
+        barStaticStok.ItemClick += barStaticStok_ItemClick;
         //
         // barButtonMalzemeler
         //
@@ -164,6 +175,7 @@ partial class AnaForm
         // ribbonStatusBar
         //
         ribbonStatusBar.ItemLinks.Add(barStaticDurum);
+        ribbonStatusBar.ItemLinks.Add(barStaticStok);
         ribbonStatusBar.Location = new Point(0, 676);
         ribbonStatusBar.Name = "ribbonStatusBar";
         ribbonStatusBar.Ribbon = ribbonControl;
@@ -205,6 +217,11 @@ partial class AnaForm
         Text = "Kafe Otomasyon";
         WindowState = FormWindowState.Maximized;
         Load += AnaForm_Load;
+        //
+        // alertControlStok
+        //
+        alertControlStok.AutoFormDelay = 10000;
+        alertControlStok.AlertClick += alertControlStok_AlertClick;
         ((System.ComponentModel.ISupportInitialize)ribbonControl).EndInit();
         ResumeLayout(false);
         PerformLayout();
@@ -216,6 +233,8 @@ partial class AnaForm
     private DevExpress.XtraBars.BarButtonItem barButtonMasaPlaniYenile;
     private DevExpress.XtraBars.BarButtonItem barButtonKategoriler;
     private DevExpress.XtraBars.BarStaticItem barStaticDurum;
+    private DevExpress.XtraBars.BarStaticItem barStaticStok;
+    private DevExpress.XtraBars.Alerter.AlertControl alertControlStok;
     private DevExpress.XtraBars.BarButtonItem barButtonMalzemeler;
     private DevExpress.XtraBars.BarButtonItem barButtonUrunler;
     private DevExpress.XtraBars.BarButtonItem barButtonMasalar;
