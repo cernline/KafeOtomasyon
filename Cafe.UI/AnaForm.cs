@@ -146,4 +146,10 @@ public partial class AnaForm : RibbonForm
         // Masa eklenmiş ya da kaldırılmış olabilir.
         MasaPlaniniYukle();
     }
+
+    private void barButtonUrunler_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        using var form = new UrunForm();
+        form.ShowDialog(this);
+    }
 }
