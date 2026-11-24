@@ -56,7 +56,7 @@ Beklenmeyen hatalar kullanıcıya mesajla gösterilir, ayrıntısı aynı klasö
 |---|---|
 | ![Masa planı](docs/ekran-goruntuleri/01-ana-ekran-masa-plani.png) | ![Kuponlu sipariş](docs/ekran-goruntuleri/07-siparis-kupon-indirimi.png) |
 
-Diğer ekranlar (kategori, doğrulama, silme engeli, geçersiz kupon, yetersiz stok, ödeme) `docs/ekran-goruntuleri` klasöründe.
+Diğer ekranlar (kategori, kupon, müşteri, personel, masa, doğrulama, silme engeli, geçersiz kupon, yetersiz stok, ödeme) `docs/ekran-goruntuleri` klasöründe.
 
 ## Durum
 
