@@ -90,7 +90,7 @@ partial class AnaForm
         //
         barButtonPersonel.Caption = "Personel";
         barButtonPersonel.Id = 6;
-        barButtonPersonel.ImageOptions.ImageUri.Uri = "BusinessObjects/BO_Employee";
+        barButtonPersonel.ImageOptions.ImageUri.Uri = "EmployeeProfile";
         barButtonPersonel.Name = "barButtonPersonel";
         barButtonPersonel.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
         barButtonPersonel.ItemClick += barButtonPersonel_ItemClick;
@@ -99,7 +99,7 @@ partial class AnaForm
         //
         barButtonMusteriler.Caption = "Müşteriler";
         barButtonMusteriler.Id = 5;
-        barButtonMusteriler.ImageOptions.ImageUri.Uri = "Customer";
+        barButtonMusteriler.ImageOptions.ImageUri.Uri = "Customers";
         barButtonMusteriler.Name = "barButtonMusteriler";
         barButtonMusteriler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
         barButtonMusteriler.ItemClick += barButtonMusteriler_ItemClick;
@@ -108,7 +108,7 @@ partial class AnaForm
         //
         barButtonKuponlar.Caption = "Kuponlar";
         barButtonKuponlar.Id = 4;
-        barButtonKuponlar.ImageOptions.ImageUri.Uri = "Financial/Percent";
+        barButtonKuponlar.ImageOptions.ImageUri.Uri = "Shopping_Percent";
         barButtonKuponlar.Name = "barButtonKuponlar";
         barButtonKuponlar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
         barButtonKuponlar.ItemClick += barButtonKuponlar_ItemClick;
