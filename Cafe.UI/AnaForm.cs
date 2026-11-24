@@ -117,4 +117,10 @@ public partial class AnaForm : RibbonForm
         using var form = new KategoriForm();
         form.ShowDialog(this);
     }
+
+    private void barButtonKuponlar_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        using var form = new KuponForm();
+        form.ShowDialog(this);
+    }
 }
