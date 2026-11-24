@@ -46,7 +46,17 @@ dotnet user-secrets set "Gemini:ApiKey" "<anahtar>"
 
 KDV oranı ve happy hour saatleri `Cafe.UI/appsettings.json` dosyasından değiştirilebilir.
 
-Veritabanı dosyası repoda yoktur. Uygulama ilk açıldığında kullanıcının `AppData\Local\KafeOtomasyon` klasöründe kendiliğinden oluşturulur ve örnek veriler (menü, masalar, stok) yüklenir.
+Veritabanı dosyası repoda yoktur. Uygulama ilk açıldığında kullanıcının `AppData\Local\KafeOtomasyon` klasöründe kendiliğinden oluşturulur ve örnek veriler (menü, masalar, stok) yüklenir. Deneme için ayrı bir veritabanı kullanılacaksa `KAFE_DB_YOLU` ortam değişkenine dosya yolu yazılabilir.
+
+Beklenmeyen hatalar kullanıcıya mesajla gösterilir, ayrıntısı aynı klasördeki `hatalar.log` dosyasına yazılır.
+
+## Ekran görüntüleri
+
+| Masa planı | Sipariş ekranı |
+|---|---|
+| ![Masa planı](docs/ekran-goruntuleri/01-ana-ekran-masa-plani.png) | ![Kuponlu sipariş](docs/ekran-goruntuleri/07-siparis-kupon-indirimi.png) |
+
+Diğer ekranlar (kategori, doğrulama, silme engeli, geçersiz kupon, yetersiz stok, ödeme) `docs/ekran-goruntuleri` klasöründe.
 
 ## Durum
 
@@ -56,6 +66,6 @@ Geliştirme aşamasında.
 - [x] Başlangıç verisi
 - [x] Ortak veri erişimi (`Repository<T>`) ve silme / pasifleştirme kuralı (`CrudController<T>`)
 - [x] Sipariş, stok, indirim ve ödeme servisleri
-- [ ] DevExpress arayüzü (başladı: ana ekran, masa planı, kategori ekranı)
+- [ ] DevExpress arayüzü (başladı: ana ekran, masa planı, kategori ve sipariş ekranı)
 - [ ] Raporlar
 - [ ] Yapay zeka özellikleri
