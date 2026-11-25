@@ -60,7 +60,7 @@ Beklenmeyen hatalar kullanıcıya mesajla gösterilir, ayrıntısı aynı klasö
 |---|---|
 | ![Ürün ve reçete](docs/ekran-goruntuleri/20-urun-recete.png) | ![Kritik stok](docs/ekran-goruntuleri/21-malzeme-stok-kritik.png) |
 
-Diğer ekranlar (kategori, kupon, müşteri, personel, masa, doğrulama, silme engeli, geçersiz kupon, yetersiz stok, ödeme, kritik stok uyarısı) `docs/ekran-goruntuleri` klasöründe.
+Diğer ekranlar (kategori, kupon, müşteri ve geçmiş siparişleri, personel, masa, doğrulama, silme engeli, geçersiz kupon, yetersiz stok, ödeme, kritik stok uyarısı) `docs/ekran-goruntuleri` klasöründe.
 
 ## Durum
 
