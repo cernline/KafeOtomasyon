@@ -45,6 +45,7 @@ public partial class SiparisForm : XtraForm
             Text = $"Sipariş - Masa {masa.No}";
 
             PersonelleriYukle();
+            MusterileriYukle();
             UrunleriYukle();
 
             _siparis = _servis.AcikSiparisGetir(_masaId);
@@ -73,6 +74,27 @@ public partial class SiparisForm : XtraForm
         var personeller = _context.Personeller.Where(p => p.Aktif).OrderBy(p => p.Ad).ToList();
         if (personeller.Count > 0)
             lookUpPersonel.EditValue = personeller[0].Id;
+    }
+
+    /// <summary>Müşteri seçimi isteğe bağlıdır; boş bırakılırsa sipariş kayıtsız müşteriye açılır.</summary>
+    private void MusterileriYukle()
+    {
+        lookUpMusteri.Properties.DataSource = _context.Musteriler
+            .Where(m => m.Aktif)
+            .OrderBy(m => m.Ad)
+            .Select(m => new { m.Id, m.Ad, m.Telefon })
+            .ToList();
+        lookUpMusteri.Properties.DisplayMember = "Ad";
+        lookUpMusteri.Properties.ValueMember = "Id";
+        lookUpMusteri.Properties.PopulateColumns();
+        lookUpMusteri.Properties.Columns["Id"].Visible = false;
+    }
+
+    private void lookUpMusteri_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+    {
+        // Çarpı düğmesi seçimi temizler.
+        if (e.Button.Kind == DevExpress.XtraEditors.Controls.ButtonPredefines.Delete)
+            lookUpMusteri.EditValue = null;
     }
 
     private void UrunleriYukle()
@@ -170,10 +192,14 @@ public partial class SiparisForm : XtraForm
         bool acik = _siparis == null || _siparis.Durum == SiparisDurumu.Acik;
         bool odemeVar = siparisVar && _siparis!.Odemeler.Count > 0;
 
-        // Garson sipariş açılırken seçilir, sonra değişmez.
+        // Garson ve müşteri sipariş açılırken seçilir, sonra değişmez.
         lookUpPersonel.Enabled = !siparisVar;
+        lookUpMusteri.Enabled = !siparisVar;
         if (siparisVar)
+        {
             lookUpPersonel.EditValue = _siparis!.PersonelId;
+            lookUpMusteri.EditValue = _siparis.MusteriId;
+        }
 
         btnEkle.Enabled = acik;
         btnKalemCikar.Enabled = siparisVar && acik;
@@ -206,7 +232,8 @@ public partial class SiparisForm : XtraForm
                 if (lookUpPersonel.EditValue == null)
                     throw new ArgumentException("Siparişi açmak için garson seçin.");
 
-                _siparis = _servis.SiparisAc(_masaId, (int)lookUpPersonel.EditValue);
+                int? musteriId = lookUpMusteri.EditValue == null ? null : (int)lookUpMusteri.EditValue;
+                _siparis = _servis.SiparisAc(_masaId, (int)lookUpPersonel.EditValue, musteriId);
             }
 
             _servis.KalemEkle(_siparis.Id, urun.Id, adet);

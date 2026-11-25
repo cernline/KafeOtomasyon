@@ -20,6 +20,8 @@ partial class SiparisForm
         panelUst = new DevExpress.XtraEditors.PanelControl();
         lblBilgi = new DevExpress.XtraEditors.LabelControl();
         lookUpPersonel = new DevExpress.XtraEditors.LookUpEdit();
+        lblMusteri = new DevExpress.XtraEditors.LabelControl();
+        lookUpMusteri = new DevExpress.XtraEditors.LookUpEdit();
         lblPersonel = new DevExpress.XtraEditors.LabelControl();
         lblMasa = new DevExpress.XtraEditors.LabelControl();
         groupUrunler = new DevExpress.XtraEditors.GroupControl();
@@ -49,6 +51,7 @@ partial class SiparisForm
         ((System.ComponentModel.ISupportInitialize)panelUst).BeginInit();
         panelUst.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)lookUpPersonel.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)lookUpMusteri.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)groupUrunler).BeginInit();
         groupUrunler.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)gridUrunler).BeginInit();
@@ -70,6 +73,8 @@ partial class SiparisForm
         // panelUst
         //
         panelUst.Controls.Add(lblBilgi);
+        panelUst.Controls.Add(lookUpMusteri);
+        panelUst.Controls.Add(lblMusteri);
         panelUst.Controls.Add(lookUpPersonel);
         panelUst.Controls.Add(lblPersonel);
         panelUst.Controls.Add(lblMasa);
@@ -107,9 +112,30 @@ partial class SiparisForm
         lookUpPersonel.Size = new Size(180, 22);
         lookUpPersonel.TabIndex = 2;
         //
+        // lblMusteri
+        //
+        lblMusteri.Location = new Point(410, 20);
+        lblMusteri.Name = "lblMusteri";
+        lblMusteri.Size = new Size(45, 15);
+        lblMusteri.TabIndex = 4;
+        lblMusteri.Text = "Müşteri";
+        //
+        // lookUpMusteri
+        //
+        lookUpMusteri.Location = new Point(462, 16);
+        lookUpMusteri.Name = "lookUpMusteri";
+        lookUpMusteri.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.True;
+        lookUpMusteri.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo),
+            new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Delete) });
+        lookUpMusteri.Properties.NullText = "Kayıtsız müşteri";
+        lookUpMusteri.Size = new Size(200, 22);
+        lookUpMusteri.TabIndex = 5;
+        lookUpMusteri.ButtonClick += lookUpMusteri_ButtonClick;
+        //
         // lblBilgi
         //
-        lblBilgi.Location = new Point(420, 20);
+        lblBilgi.Location = new Point(684, 20);
         lblBilgi.Name = "lblBilgi";
         lblBilgi.Size = new Size(80, 15);
         lblBilgi.TabIndex = 3;
@@ -382,6 +408,7 @@ partial class SiparisForm
         panelUst.ResumeLayout(false);
         panelUst.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)lookUpPersonel.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)lookUpMusteri.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)groupUrunler).EndInit();
         groupUrunler.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)gridUrunler).EndInit();
@@ -409,6 +436,8 @@ partial class SiparisForm
     private DevExpress.XtraEditors.LabelControl lblMasa;
     private DevExpress.XtraEditors.LabelControl lblPersonel;
     private DevExpress.XtraEditors.LookUpEdit lookUpPersonel;
+    private DevExpress.XtraEditors.LabelControl lblMusteri;
+    private DevExpress.XtraEditors.LookUpEdit lookUpMusteri;
     private DevExpress.XtraEditors.LabelControl lblBilgi;
     private DevExpress.XtraEditors.GroupControl groupUrunler;
     private DevExpress.XtraGrid.GridControl gridUrunler;
