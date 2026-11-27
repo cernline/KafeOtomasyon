@@ -35,6 +35,21 @@ public class RaporServisi
         return KapananSiparisler(baslangic, bitis).Sum(s => s.Toplam);
     }
 
+    /// <summary>Aralıkta kapanan (ödemesi tamamlanan) sipariş sayısı.</summary>
+    public int KapananSiparisSayisi(DateTime baslangic, DateTime bitis)
+    {
+        return DurumaGoreSay(SiparisDurumu.Kapandi, baslangic, bitis);
+    }
+
+    /// <summary>
+    /// Aralıkta iptal edilen sipariş sayısı. İptal edilince Kapanis alanı
+    /// dolduğu için iptal tarihi olarak Kapanis kullanılır.
+    /// </summary>
+    public int IptalSayisi(DateTime baslangic, DateTime bitis)
+    {
+        return DurumaGoreSay(SiparisDurumu.Iptal, baslangic, bitis);
+    }
+
     /// <summary>
     /// Aralıktaki her günün cirosu. Satış olmayan günler de 0 ile listede yer alır.
     /// </summary>
@@ -199,6 +214,19 @@ public class RaporServisi
                      && s.Kapanis >= ilk
                      && s.Kapanis < son)
             .ToList();
+    }
+
+    /// <summary>Verilen durumdaki siparişleri Kapanis tarihine göre sayar.</summary>
+    private int DurumaGoreSay(SiparisDurumu durum, DateTime baslangic, DateTime bitis)
+    {
+        AraligiKontrolEt(baslangic, bitis);
+        DateTime ilk = baslangic.Date;
+        DateTime son = bitis.Date.AddDays(1);
+
+        return _context.Siparisler.Count(s => s.Durum == durum
+                                           && s.Kapanis != null
+                                           && s.Kapanis >= ilk
+                                           && s.Kapanis < son);
     }
 
     private static void AraligiKontrolEt(DateTime baslangic, DateTime bitis)

@@ -108,6 +108,26 @@ public class RaporServisiTests : IDisposable
     }
 
     [Fact]
+    public void Siparis_Ve_Iptal_Sayilari_Ayri_Sayilir()
+    {
+        Satis(1, "Latte", 1, Gun.AddHours(10));
+        Satis(2, "Çay", 1, Gun.AddHours(11));
+        Satis(1, "Su", 1, Gun.AddDays(1).AddHours(10));    // aralık dışında
+
+        _saat = Gun.AddHours(12);
+        Siparis iptal = _siparisServisi.SiparisAc(MasaId(3), PersonelId(0));
+        _siparisServisi.KalemEkle(iptal.Id, UrunId("Brownie"), 1);
+        _siparisServisi.IptalEt(iptal.Id);
+
+        Siparis acik = _siparisServisi.SiparisAc(MasaId(4), PersonelId(0));
+        _siparisServisi.KalemEkle(acik.Id, UrunId("Çay"), 1);   // açık sipariş sayılmaz
+
+        Assert.Equal(2, _rapor.KapananSiparisSayisi(Gun, Gun));
+        Assert.Equal(1, _rapor.IptalSayisi(Gun, Gun));
+        Assert.Equal(3, _rapor.KapananSiparisSayisi(Gun, Gun.AddDays(1)));
+    }
+
+    [Fact]
     public void Bitis_Baslangictan_Once_Olamaz()
     {
         Assert.Throws<ArgumentException>(() => _rapor.Ciro(Gun, Gun.AddDays(-1)));
