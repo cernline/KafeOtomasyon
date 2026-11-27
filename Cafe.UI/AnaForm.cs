@@ -225,4 +225,10 @@ public partial class AnaForm : RibbonForm
         // Stok girişi yapılmış ya da fire yazılmış olabilir.
         KritikStokKontrol();
     }
+
+    private void barButtonRaporlar_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        using var form = new RaporForm();
+        form.ShowDialog(this);
+    }
 }

@@ -29,9 +29,11 @@ partial class AnaForm
         barButtonPersonel = new DevExpress.XtraBars.BarButtonItem();
         barButtonMusteriler = new DevExpress.XtraBars.BarButtonItem();
         barButtonKuponlar = new DevExpress.XtraBars.BarButtonItem();
+        barButtonRaporlar = new DevExpress.XtraBars.BarButtonItem();
         ribbonPageIslemler = new DevExpress.XtraBars.Ribbon.RibbonPage();
         ribbonPageGroupSiparis = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageGroupTanimlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+        ribbonPageGroupRaporlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
         tileControlMasalar = new DevExpress.XtraEditors.TileControl();
         tileGroupMasalar = new DevExpress.XtraEditors.TileGroup();
@@ -53,9 +55,10 @@ partial class AnaForm
             barButtonMasalar,
             barButtonUrunler,
             barButtonMalzemeler,
-            barStaticStok });
+            barStaticStok,
+            barButtonRaporlar });
         ribbonControl.Location = new Point(0, 0);
-        ribbonControl.MaxItemId = 11;
+        ribbonControl.MaxItemId = 12;
         ribbonControl.Name = "ribbonControl";
         ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageIslemler });
         ribbonControl.Size = new Size(1100, 158);
@@ -146,11 +149,21 @@ partial class AnaForm
         barButtonKuponlar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
         barButtonKuponlar.ItemClick += barButtonKuponlar_ItemClick;
         //
+        // barButtonRaporlar
+        //
+        barButtonRaporlar.Caption = "Raporlar";
+        barButtonRaporlar.Id = 11;
+        barButtonRaporlar.ImageOptions.ImageUri.Uri = "Chart";
+        barButtonRaporlar.Name = "barButtonRaporlar";
+        barButtonRaporlar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        barButtonRaporlar.ItemClick += barButtonRaporlar_ItemClick;
+        //
         // ribbonPageIslemler
         //
         ribbonPageIslemler.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] {
             ribbonPageGroupSiparis,
-            ribbonPageGroupTanimlar });
+            ribbonPageGroupTanimlar,
+            ribbonPageGroupRaporlar });
         ribbonPageIslemler.Name = "ribbonPageIslemler";
         ribbonPageIslemler.Text = "İşlemler";
         //
@@ -171,6 +184,12 @@ partial class AnaForm
         ribbonPageGroupTanimlar.ItemLinks.Add(barButtonMalzemeler);
         ribbonPageGroupTanimlar.Name = "ribbonPageGroupTanimlar";
         ribbonPageGroupTanimlar.Text = "Tanımlar";
+        //
+        // ribbonPageGroupRaporlar
+        //
+        ribbonPageGroupRaporlar.ItemLinks.Add(barButtonRaporlar);
+        ribbonPageGroupRaporlar.Name = "ribbonPageGroupRaporlar";
+        ribbonPageGroupRaporlar.Text = "Rapor";
         //
         // ribbonStatusBar
         //
@@ -244,6 +263,8 @@ partial class AnaForm
     private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageIslemler;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupSiparis;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupTanimlar;
+    private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupRaporlar;
+    private DevExpress.XtraBars.BarButtonItem barButtonRaporlar;
     private DevExpress.XtraBars.Ribbon.RibbonStatusBar ribbonStatusBar;
     private DevExpress.XtraEditors.TileControl tileControlMasalar;
     private DevExpress.XtraEditors.TileGroup tileGroupMasalar;
