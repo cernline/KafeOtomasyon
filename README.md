@@ -60,6 +60,10 @@ Beklenmeyen hatalar kullanıcıya mesajla gösterilir, ayrıntısı aynı klasö
 |---|---|
 | ![Ürün ve reçete](docs/ekran-goruntuleri/20-urun-recete.png) | ![Kritik stok](docs/ekran-goruntuleri/21-malzeme-stok-kritik.png) |
 
+| Raporlar |
+|---|
+| ![Rapor ekranı](docs/ekran-goruntuleri/24-rapor-ekrani.png) |
+
 Diğer ekranlar (kategori, kupon, müşteri ve geçmiş siparişleri, personel, masa, doğrulama, silme engeli, geçersiz kupon, yetersiz stok, ödeme, kritik stok uyarısı) `docs/ekran-goruntuleri` klasöründe.
 
 ## Durum
@@ -71,5 +75,6 @@ Geliştirme aşamasında.
 - [x] Ortak veri erişimi (`Repository<T>`) ve silme / pasifleştirme kuralı (`CrudController<T>`)
 - [x] Sipariş, stok, indirim ve ödeme servisleri
 - [x] DevExpress arayüzü: ana ekran ve masa planı, sipariş ekranı, tanım ekranları (kategori, ürün ve reçete, malzeme ve stok, kupon, müşteri, personel, masa), kritik stok uyarısı
-- [ ] Raporlar
+- [x] Rapor ekranı: tarih aralığına göre ciro, kapanan ve iptal edilen sipariş sayısı, saatlik yoğunluk ve en çok satan ürünler grafikleri
+- [ ] Yazdırılabilir raporlar (adisyon fişi, gün sonu)
 - [ ] Yapay zeka özellikleri
