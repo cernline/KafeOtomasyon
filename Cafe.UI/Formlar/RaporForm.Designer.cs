@@ -21,6 +21,7 @@ partial class RaporForm
         dateBaslangic = new DevExpress.XtraEditors.DateEdit();
         dateBitis = new DevExpress.XtraEditors.DateEdit();
         btnGoster = new DevExpress.XtraEditors.SimpleButton();
+        btnGunSonu = new DevExpress.XtraEditors.SimpleButton();
         lblCiro = new DevExpress.XtraEditors.LabelControl();
         lblSiparis = new DevExpress.XtraEditors.LabelControl();
         lblIptal = new DevExpress.XtraEditors.LabelControl();
@@ -30,6 +31,7 @@ partial class RaporForm
         itemBaslangic = new DevExpress.XtraLayout.LayoutControlItem();
         itemBitis = new DevExpress.XtraLayout.LayoutControlItem();
         itemGoster = new DevExpress.XtraLayout.LayoutControlItem();
+        itemGunSonu = new DevExpress.XtraLayout.LayoutControlItem();
         bosAlan = new DevExpress.XtraLayout.EmptySpaceItem();
         itemCiro = new DevExpress.XtraLayout.LayoutControlItem();
         itemSiparis = new DevExpress.XtraLayout.LayoutControlItem();
@@ -48,6 +50,7 @@ partial class RaporForm
         ((System.ComponentModel.ISupportInitialize)itemBaslangic).BeginInit();
         ((System.ComponentModel.ISupportInitialize)itemBitis).BeginInit();
         ((System.ComponentModel.ISupportInitialize)itemGoster).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)itemGunSonu).BeginInit();
         ((System.ComponentModel.ISupportInitialize)bosAlan).BeginInit();
         ((System.ComponentModel.ISupportInitialize)itemCiro).BeginInit();
         ((System.ComponentModel.ISupportInitialize)itemSiparis).BeginInit();
@@ -61,6 +64,7 @@ partial class RaporForm
         layoutControl.Controls.Add(dateBaslangic);
         layoutControl.Controls.Add(dateBitis);
         layoutControl.Controls.Add(btnGoster);
+        layoutControl.Controls.Add(btnGunSonu);
         layoutControl.Controls.Add(lblCiro);
         layoutControl.Controls.Add(lblSiparis);
         layoutControl.Controls.Add(lblIptal);
@@ -100,6 +104,16 @@ partial class RaporForm
         btnGoster.TabIndex = 2;
         btnGoster.Text = "Göster";
         btnGoster.Click += btnGoster_Click;
+        //
+        // btnGunSonu
+        //
+        btnGunSonu.ImageOptions.ImageUri.Uri = "Preview";
+        btnGunSonu.ImageOptions.SvgImageSize = new Size(16, 16);
+        btnGunSonu.Name = "btnGunSonu";
+        btnGunSonu.TabIndex = 3;
+        btnGunSonu.Text = "Gün Sonu Raporu";
+        btnGunSonu.ToolTip = "Bitiş tarihindeki günün kapanış raporunu açar.";
+        btnGunSonu.Click += btnGunSonu_Click;
         //
         // lblCiro
         //
@@ -154,7 +168,7 @@ partial class RaporForm
         layoutRoot.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
         layoutRoot.GroupBordersVisible = false;
         layoutRoot.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] {
-            itemBaslangic, itemBitis, itemGoster, bosAlan,
+            itemBaslangic, itemBitis, itemGoster, itemGunSonu, bosAlan,
             itemCiro, itemSiparis, itemIptal,
             itemYogunluk, itemEnCokSatanlar });
         layoutRoot.Name = "layoutRoot";
@@ -185,11 +199,19 @@ partial class RaporForm
         itemGoster.Size = new Size(120, 30);
         itemGoster.TextVisible = false;
         //
+        // itemGunSonu
+        //
+        itemGunSonu.Control = btnGunSonu;
+        itemGunSonu.Location = new Point(640, 0);
+        itemGunSonu.Name = "itemGunSonu";
+        itemGunSonu.Size = new Size(160, 30);
+        itemGunSonu.TextVisible = false;
+        //
         // bosAlan
         //
-        bosAlan.Location = new Point(640, 0);
+        bosAlan.Location = new Point(800, 0);
         bosAlan.Name = "bosAlan";
-        bosAlan.Size = new Size(440, 30);
+        bosAlan.Size = new Size(280, 30);
         //
         // itemCiro
         //
@@ -263,6 +285,7 @@ partial class RaporForm
         ((System.ComponentModel.ISupportInitialize)itemBaslangic).EndInit();
         ((System.ComponentModel.ISupportInitialize)itemBitis).EndInit();
         ((System.ComponentModel.ISupportInitialize)itemGoster).EndInit();
+        ((System.ComponentModel.ISupportInitialize)itemGunSonu).EndInit();
         ((System.ComponentModel.ISupportInitialize)bosAlan).EndInit();
         ((System.ComponentModel.ISupportInitialize)itemCiro).EndInit();
         ((System.ComponentModel.ISupportInitialize)itemSiparis).EndInit();
@@ -279,6 +302,7 @@ partial class RaporForm
     private DevExpress.XtraEditors.DateEdit dateBaslangic;
     private DevExpress.XtraEditors.DateEdit dateBitis;
     private DevExpress.XtraEditors.SimpleButton btnGoster;
+    private DevExpress.XtraEditors.SimpleButton btnGunSonu;
     private DevExpress.XtraEditors.LabelControl lblCiro;
     private DevExpress.XtraEditors.LabelControl lblSiparis;
     private DevExpress.XtraEditors.LabelControl lblIptal;
@@ -287,6 +311,7 @@ partial class RaporForm
     private DevExpress.XtraLayout.LayoutControlItem itemBaslangic;
     private DevExpress.XtraLayout.LayoutControlItem itemBitis;
     private DevExpress.XtraLayout.LayoutControlItem itemGoster;
+    private DevExpress.XtraLayout.LayoutControlItem itemGunSonu;
     private DevExpress.XtraLayout.EmptySpaceItem bosAlan;
     private DevExpress.XtraLayout.LayoutControlItem itemCiro;
     private DevExpress.XtraLayout.LayoutControlItem itemSiparis;

@@ -1,5 +1,6 @@
 using Cafe.Business.Raporlar;
 using Cafe.Data;
+using Cafe.UI.Raporlar;
 using DevExpress.XtraCharts;
 using DevExpress.XtraEditors;
 
@@ -38,6 +39,25 @@ public partial class RaporForm : XtraForm
     private void btnGoster_Click(object sender, EventArgs e)
     {
         RaporuGoster();
+    }
+
+    /// <summary>
+    /// Bitiş tarihindeki günün kapanış raporunu önizlemede açar. Tek gün için
+    /// başlangıç ve bitiş aynı seçilir; aralık seçiliyse son gün alınır.
+    /// </summary>
+    private void btnGunSonu_Click(object sender, EventArgs e)
+    {
+        DateTime gun = dateBitis.DateTime.Date;
+        try
+        {
+            GunSonuOzeti ozet = _servis.GunSonu(gun);
+            RaporYardimcisi.Onizle(new GunSonuRaporu(ozet), $"Gün Sonu Raporu - {gun:dd.MM.yyyy}");
+        }
+        catch (Exception ex)
+        {
+            XtraMessageBox.Show("Gün sonu raporu hazırlanamadı.\n\n" + ex.Message, "Hata",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 
     /// <summary>Seçilen aralık için özet kutularını ve iki grafiği doldurur.</summary>
