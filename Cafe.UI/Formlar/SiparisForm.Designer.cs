@@ -39,6 +39,7 @@ partial class SiparisForm
         lblToplamlar = new DevExpress.XtraEditors.LabelControl();
         btnIptal = new DevExpress.XtraEditors.SimpleButton();
         btnHesap = new DevExpress.XtraEditors.SimpleButton();
+        btnAdisyon = new DevExpress.XtraEditors.SimpleButton();
         btnOdemeAl = new DevExpress.XtraEditors.SimpleButton();
         calcTutar = new DevExpress.XtraEditors.CalcEdit();
         lblTutar = new DevExpress.XtraEditors.LabelControl();
@@ -246,6 +247,7 @@ partial class SiparisForm
         //
         panelIslemler.Controls.Add(lblToplam);
         panelIslemler.Controls.Add(lblToplamlar);
+        panelIslemler.Controls.Add(btnAdisyon);
         panelIslemler.Controls.Add(btnIptal);
         panelIslemler.Controls.Add(btnHesap);
         panelIslemler.Controls.Add(btnOdemeAl);
@@ -366,6 +368,17 @@ partial class SiparisForm
         btnIptal.Text = "Siparişi İptal Et";
         btnIptal.Click += btnIptal_Click;
         //
+        // btnAdisyon
+        //
+        btnAdisyon.ImageOptions.ImageUri.Uri = "Print";
+        btnAdisyon.ImageOptions.SvgImageSize = new Size(16, 16);
+        btnAdisyon.Location = new Point(348, 140);
+        btnAdisyon.Name = "btnAdisyon";
+        btnAdisyon.Size = new Size(140, 36);
+        btnAdisyon.TabIndex = 13;
+        btnAdisyon.Text = "Adisyon";
+        btnAdisyon.Click += btnAdisyon_Click;
+        //
         // lblToplamlar
         //
         lblToplamlar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -461,6 +474,7 @@ partial class SiparisForm
     private DevExpress.XtraEditors.SimpleButton btnOdemeAl;
     private DevExpress.XtraEditors.SimpleButton btnHesap;
     private DevExpress.XtraEditors.SimpleButton btnIptal;
+    private DevExpress.XtraEditors.SimpleButton btnAdisyon;
     private DevExpress.XtraEditors.LabelControl lblToplamlar;
     private DevExpress.XtraEditors.LabelControl lblToplam;
 }

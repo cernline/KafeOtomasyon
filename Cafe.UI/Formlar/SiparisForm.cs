@@ -4,6 +4,7 @@ using Cafe.Data;
 using Cafe.Models.Entities;
 using Cafe.Models.Enums;
 using Cafe.Models.Exceptions;
+using Cafe.UI.Raporlar;
 using DevExpress.XtraEditors;
 
 namespace Cafe.UI.Formlar;
@@ -207,6 +208,7 @@ public partial class SiparisForm : XtraForm
         btnKuponKaldir.Enabled = siparisVar && !odemeVar && _siparis!.Kupon != null;
         btnOdemeAl.Enabled = siparisVar && _siparis!.Kalemler.Count > 0 && _siparis.KalanTutar > 0;
         btnIptal.Enabled = siparisVar && !odemeVar;
+        btnAdisyon.Enabled = siparisVar && _siparis!.Kalemler.Count > 0;
 
         btnHesap.Enabled = siparisVar && !odemeVar && _siparis!.Kalemler.Count > 0;
         btnHesap.Text = siparisVar && _siparis!.Durum == SiparisDurumu.HesapIstendi
@@ -318,6 +320,23 @@ public partial class SiparisForm : XtraForm
             XtraMessageBox.Show("Hesap kapandı, masa boşaldı.", "Ödeme",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             Close();
+        }
+    }
+
+    /// <summary>Siparişin adisyon fişini önizleme penceresinde açar; oradan yazdırılır.</summary>
+    private void btnAdisyon_Click(object sender, EventArgs e)
+    {
+        if (_siparis == null)
+            return;
+
+        try
+        {
+            var rapor = new AdisyonRaporu(_siparis, lookUpPersonel.Text);
+            RaporYardimcisi.Onizle(rapor, $"Adisyon - Masa {_siparis.Masa?.No}");
+        }
+        catch (Exception ex)
+        {
+            HataGoster("Adisyon hazırlanamadı.", ex);
         }
     }
 
