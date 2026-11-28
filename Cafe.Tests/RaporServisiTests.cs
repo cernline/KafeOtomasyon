@@ -272,6 +272,47 @@ public class RaporServisiTests : IDisposable
         Assert.Equal(_rapor.GunlukCiro(Gun), liste.Sum(d => d.Tutar));
     }
 
+    // ---- Gün sonu ----
+
+    [Fact]
+    public void GunSonu_Ciroyu_Iptaller_Haric_Ve_Diger_Metotlarla_Ayni_Hesaplar()
+    {
+        Satis(1, "Latte", 2, Gun.AddHours(10), new NakitOdeme());   // 240
+        Satis(2, "Brownie", 1, Gun.AddHours(11), new KartOdeme());  // 150
+        Satis(3, "Çay", 1, Gun.AddDays(1).AddHours(10));            // ertesi gün, girmez
+
+        _saat = Gun.AddHours(12);
+        Siparis iptal = _siparisServisi.SiparisAc(MasaId(4), PersonelId(0));
+        _siparisServisi.KalemEkle(iptal.Id, UrunId("Cheesecake"), 3);
+        _siparisServisi.IptalEt(iptal.Id);
+
+        GunSonuOzeti ozet = _rapor.GunSonu(Gun.AddHours(15));
+
+        Assert.Equal(Gun, ozet.Gun);
+        Assert.Equal(390, ozet.Ciro);
+        Assert.Equal(_rapor.GunlukCiro(Gun), ozet.Ciro);
+        Assert.Equal(2, ozet.KapananSiparisSayisi);
+        Assert.Equal(1, ozet.IptalSayisi);
+        Assert.Equal(ozet.Ciro, ozet.OdemeDagilimlari.Sum(d => d.Tutar));
+        Assert.Equal(240, ozet.OdemeDagilimlari.Single(d => d.Yontem == OdemeYontemi.Nakit).Tutar);
+        Assert.Equal(150, ozet.OdemeDagilimlari.Single(d => d.Yontem == OdemeYontemi.Kart).Tutar);
+        Assert.Equal("Latte", ozet.EnCokSatanlar.First().UrunAdi);
+        Assert.DoesNotContain(ozet.EnCokSatanlar, u => u.UrunAdi == "Cheesecake");
+    }
+
+    [Fact]
+    public void GunSonu_Satis_Olmayan_Gunde_Sifir_Ve_Bos_Listeler_Doner()
+    {
+        GunSonuOzeti ozet = _rapor.GunSonu(Gun);
+
+        Assert.Equal(0, ozet.Ciro);
+        Assert.Equal(0, ozet.KapananSiparisSayisi);
+        Assert.Equal(0, ozet.IptalSayisi);
+        Assert.Empty(ozet.OdemeDagilimlari);
+        Assert.Empty(ozet.EnCokSatanlar);
+        Assert.Empty(ozet.Fireler);
+    }
+
     // ---- Yardımcılar ----
 
     /// <summary>Verilen saatte sipariş açar, tek kalem ekler ve tam ödemeyle kapatır.</summary>

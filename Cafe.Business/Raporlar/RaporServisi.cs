@@ -196,6 +196,25 @@ public class RaporServisi
     }
 
     /// <summary>
+    /// Bir günün kapanış raporu. Her bölüm bu sınıftaki ilgili metottan gelir,
+    /// böylece ekrandaki rakamlarla rapordaki rakamlar aynı kuralla hesaplanır.
+    /// </summary>
+    public GunSonuOzeti GunSonu(DateTime gun)
+    {
+        return new GunSonuOzeti
+        {
+            Gun = gun.Date,
+            KapananSiparisSayisi = KapananSiparisSayisi(gun, gun),
+            IptalSayisi = IptalSayisi(gun, gun),
+            Ciro = GunlukCiro(gun),
+            OdemeDagilimlari = OdemeDagilimlari(gun, gun),
+            EnCokSatanlar = EnCokSatanlar(gun, gun, 5),
+            Fireler = GunlukFire(gun),
+            KritikStoklar = KritikStoklar()
+        };
+    }
+
+    /// <summary>
     /// Aralıkta kapanmış siparişleri kalemleri, ödemeleri ve personeliyle getirir.
     /// Tarih filtresi veritabanında, tutar hesapları bellekte yapılır.
     /// </summary>
