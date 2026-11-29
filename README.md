@@ -64,6 +64,12 @@ Beklenmeyen hatalar kullanıcıya mesajla gösterilir, ayrıntısı aynı klasö
 |---|
 | ![Rapor ekranı](docs/ekran-goruntuleri/24-rapor-ekrani.png) |
 
+| Menü asistanı (sipariş ekranında) |
+|---|
+| ![Menü asistanı](docs/ekran-goruntuleri/25-menu-asistani.png) |
+
+Menü asistanı, sipariş ekranının sağındaki paneldir. İstek ve aktif menü (ürün adı, kategori, alerjenler) Gemini'ye gönderilir; işaretlenen alerjenleri içeren ürünler hiç gönderilmez. Gelen öneriler menüyle karşılaştırılır, menüde olmayan ürün gösterilmez. Alerjen bilgisi veritabanından gösterilir. Anahtar yoksa ya da Gemini'ye ulaşılamazsa yedek mod devreye girer; bu, istekteki kelimeleri menüde arayan basit bir moddur ve ekranda "Yedek mod" yazar. Görüntüdeki öneri bu moddan alınmıştır.
+
 Diğer ekranlar (kategori, kupon, müşteri ve geçmiş siparişleri, personel, masa, doğrulama, silme engeli, geçersiz kupon, yetersiz stok, ödeme, kritik stok uyarısı) `docs/ekran-goruntuleri` klasöründe.
 
 ## Durum
@@ -77,4 +83,5 @@ Geliştirme aşamasında.
 - [x] DevExpress arayüzü: ana ekran ve masa planı, sipariş ekranı, tanım ekranları (kategori, ürün ve reçete, malzeme ve stok, kupon, müşteri, personel, masa), kritik stok uyarısı
 - [x] Rapor ekranı: tarih aralığına göre ciro, kapanan ve iptal edilen sipariş sayısı, saatlik yoğunluk ve en çok satan ürünler grafikleri
 - [ ] Yazdırılabilir raporlar (adisyon fişi, gün sonu)
-- [ ] Yapay zeka özellikleri
+- [x] Yapay zeka: menü asistanı (sipariş ekranında öneri, alerjen filtresi, siparişe ekleme)
+- [ ] Yapay zeka: doğal dille rapor
