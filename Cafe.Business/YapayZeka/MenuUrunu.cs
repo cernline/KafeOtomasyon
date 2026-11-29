@@ -12,5 +12,9 @@ public class MenuUrunu
 
     public string Kategori { get; set; } = string.Empty;
 
+    /// <summary>Yedek modda kelime aramak için kullanılır, Gemini'ye gönderilmez.</summary>
     public string? Aciklama { get; set; }
+
+    /// <summary>Veritabanındaki alerjenlerin yazısı (örn. "Süt, Gluten"); yoksa "yok".</summary>
+    public string Alerjenler { get; set; } = "yok";
 }

@@ -27,9 +27,10 @@ public static class AiPrompts
     public static string MenuIstegi(string istek, IReadOnlyList<MenuUrunu> menu)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("Menü (id | ad | kategori | açıklama):");
+        // Yalnızca aktif menünün id, ad, kategori ve alerjen bilgisi gider; fiyat ve kişisel veri gitmez.
+        sb.AppendLine("Menü (id | ad | kategori | alerjenler):");
         foreach (var urun in menu)
-            sb.AppendLine($"{urun.Id} | {urun.Ad} | {urun.Kategori} | {urun.Aciklama}");
+            sb.AppendLine($"{urun.Id} | {urun.Ad} | {urun.Kategori} | {urun.Alerjenler}");
         sb.AppendLine();
         sb.AppendLine("Müşterinin isteği: " + istek);
         return sb.ToString();

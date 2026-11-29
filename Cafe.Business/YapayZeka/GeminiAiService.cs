@@ -12,8 +12,6 @@ namespace Cafe.Business.YapayZeka;
 /// </summary>
 public class GeminiAiService : IAiService
 {
-    private const int EnFazlaOneri = 3;
-
     private readonly HttpClient _http;
     private readonly GeminiAyarlari _ayarlar;
 
@@ -29,38 +27,8 @@ public class GeminiAiService : IAiService
     {
         string metin = await CagirAsync(AiPrompts.MenuSistem, AiPrompts.MenuIstegi(istek, menu), jsonIste: true, iptal);
 
-        var menudekiIdler = menu.Select(u => u.Id).ToHashSet();
-        var oneriler = new List<MenuOnerisi>();
-
-        try
-        {
-            using var belge = JsonDocument.Parse(JsonTemizle(metin));
-            if (!belge.RootElement.TryGetProperty("oneriler", out var dizi) || dizi.ValueKind != JsonValueKind.Array)
-                throw new AiYanitiGecersizException("Cevapta 'oneriler' listesi yok.");
-
-            foreach (var oge in dizi.EnumerateArray())
-            {
-                if (!oge.TryGetProperty("urunId", out var idAlani) || !idAlani.TryGetInt32(out int urunId))
-                    continue;
-
-                // Menüde olmayan ya da daha önce önerilmiş ürün atılır.
-                if (!menudekiIdler.Contains(urunId) || oneriler.Any(o => o.UrunId == urunId))
-                    continue;
-
-                string gerekce = oge.TryGetProperty("gerekce", out var g) && g.ValueKind == JsonValueKind.String
-                    ? g.GetString()!.Trim()
-                    : string.Empty;
-
-                oneriler.Add(new MenuOnerisi { UrunId = urunId, Gerekce = gerekce });
-                if (oneriler.Count == EnFazlaOneri)
-                    break;
-            }
-        }
-        catch (JsonException ex)
-        {
-            throw new AiYanitiGecersizException("Menü önerisi JSON olarak çözümlenemedi.", ex);
-        }
-
+        // Çözümleme ve menü kontrolü ayrı sınıfta; menüde olmayan ürünler orada atılır.
+        var oneriler = MenuOnerisiCozumleyici.Coz(metin, menu.Select(u => u.Id).ToHashSet());
         return new AiSonucu<List<MenuOnerisi>>(oneriler, AiKaynagi.Gemini);
     }
 
@@ -71,7 +39,7 @@ public class GeminiAiService : IAiService
         var niyet = new RaporNiyeti();
         try
         {
-            using var belge = JsonDocument.Parse(JsonTemizle(metin));
+            using var belge = JsonDocument.Parse(MenuOnerisiCozumleyici.JsonTemizle(metin));
             var kok = belge.RootElement;
 
             if (!kok.TryGetProperty("tur", out var turAlani) || turAlani.ValueKind != JsonValueKind.String)
@@ -199,19 +167,5 @@ public class GeminiAiService : IAiService
             // Eksik alan, boş liste ya da bozuk JSON: hepsi geçersiz cevap sayılır.
             throw new AiYanitiGecersizException("Gemini cevabı beklenen biçimde değil.", ex);
         }
-    }
-
-    /// <summary>Model JSON'u ```json ... ``` içine koyarsa işaretleri atar.</summary>
-    private static string JsonTemizle(string metin)
-    {
-        string t = metin.Trim();
-        if (t.StartsWith("```"))
-        {
-            int ilkSatirSonu = t.IndexOf('\n');
-            int son = t.LastIndexOf("```", StringComparison.Ordinal);
-            if (ilkSatirSonu > 0 && son > ilkSatirSonu)
-                t = t.Substring(ilkSatirSonu + 1, son - ilkSatirSonu - 1).Trim();
-        }
-        return t;
     }
 }
