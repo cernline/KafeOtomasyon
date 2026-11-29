@@ -1,5 +1,6 @@
 using Cafe.Business;
 using Cafe.Business.Odemeler;
+using Cafe.Business.YapayZeka;
 using Cafe.Data;
 using Cafe.Models.Entities;
 using Cafe.Models.Enums;
@@ -209,6 +210,7 @@ public partial class SiparisForm : XtraForm
         btnOdemeAl.Enabled = siparisVar && _siparis!.Kalemler.Count > 0 && _siparis.KalanTutar > 0;
         btnIptal.Enabled = siparisVar && !odemeVar;
         btnAdisyon.Enabled = siparisVar && _siparis!.Kalemler.Count > 0;
+        btnOneriEkle.Enabled = acik && gridViewOneriler.RowCount > 0;
 
         btnHesap.Enabled = siparisVar && !odemeVar && _siparis!.Kalemler.Count > 0;
         btnHesap.Text = siparisVar && _siparis!.Durum == SiparisDurumu.HesapIstendi
@@ -227,7 +229,17 @@ public partial class SiparisForm : XtraForm
 
         int adet = Convert.ToInt32(spinAdet.Value);
 
-        Islem(() =>
+        if (UrunuSipariseEkle(urun.Id, adet))
+            spinAdet.Value = 1;
+    }
+
+    /// <summary>
+    /// Ürünü siparişe ekler; masada sipariş yoksa önce açar. Menüden eklemede de
+    /// menü asistanından eklemede de aynı yol kullanılır.
+    /// </summary>
+    private bool UrunuSipariseEkle(int urunId, int adet)
+    {
+        return Islem(() =>
         {
             if (_siparis == null)
             {
@@ -238,8 +250,7 @@ public partial class SiparisForm : XtraForm
                 _siparis = _servis.SiparisAc(_masaId, (int)lookUpPersonel.EditValue, musteriId);
             }
 
-            _servis.KalemEkle(_siparis.Id, urun.Id, adet);
-            spinAdet.Value = 1;
+            _servis.KalemEkle(_siparis.Id, urunId, adet);
         });
     }
 
@@ -340,6 +351,119 @@ public partial class SiparisForm : XtraForm
         }
     }
 
+    // ---------- Menü asistanı ----------
+
+    /// <summary>
+    /// İsteği menü asistanına gönderir. Beklerken panelde ProgressPanel görünür, düğme kapanır.
+    /// Öneriler kod tarafından menüyle karşılaştırılmış olarak gelir.
+    /// </summary>
+    private async void btnOner_Click(object sender, EventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(txtIstek.Text))
+        {
+            Uyar("Eksik bilgi", "Müşterinin ne istediğini yazın (örn. sütsüz, tatlı bir şey).");
+            txtIstek.Focus();
+            return;
+        }
+
+        try
+        {
+            var asistan = new MenuAsistani(_context, Uygulama.AiServisi);
+            string istek = txtIstek.Text;
+            Alerjen haric = SecilenAlerjenler();
+
+            MenuAsistaniSonucu sonuc = await YapayZekaBekleme.CalistirAsync(groupAsistan, btnOner,
+                () => asistan.OneriAlAsync(istek, haric), "Menüye bakılıyor...");
+
+            OnerileriGoster(sonuc);
+        }
+        catch (Exception ex)
+        {
+            HataGoster("Öneri alınamadı.", ex);
+        }
+    }
+
+    private void txtIstek_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.Enter && btnOner.Enabled)
+        {
+            e.SuppressKeyPress = true;
+            btnOner_Click(sender, e);
+        }
+    }
+
+    private Alerjen SecilenAlerjenler()
+    {
+        Alerjen sonuc = Alerjen.Yok;
+        if (chkSut.Checked)
+            sonuc |= Alerjen.Sut;
+        if (chkGluten.Checked)
+            sonuc |= Alerjen.Gluten;
+        if (chkKuruyemis.Checked)
+            sonuc |= Alerjen.Kuruyemis;
+        if (chkYumurta.Checked)
+            sonuc |= Alerjen.Yumurta;
+        return sonuc;
+    }
+
+    /// <summary>Önerileri listeler ve cevabın nereden geldiğini etiketle yazar.</summary>
+    private void OnerileriGoster(MenuAsistaniSonucu sonuc)
+    {
+        // Alerjen yazısı yapay zekanın cümlesinden değil, ürünün veritabanındaki alanından.
+        gridOneriler.DataSource = sonuc.Oneriler.Select(o => new OneriSatiri
+        {
+            UrunId = o.UrunId,
+            Ad = o.Ad,
+            Fiyat = o.Fiyat,
+            Alerjenler = MenuAsistani.AlerjenYazisi(o.Alerjenler),
+            Gerekce = o.Gerekce
+        }).ToList();
+
+        gridViewOneriler.PopulateColumns();
+        gridViewOneriler.Columns["UrunId"].Visible = false;
+        gridViewOneriler.Columns["Gerekce"].Visible = false;
+        gridViewOneriler.Columns["Ad"].Caption = "Ürün";
+        FiyatSutunu(gridViewOneriler.Columns["Fiyat"]);
+        gridViewOneriler.BestFitColumns();
+
+        string etiket;
+        if (sonuc.Kaynak == null)
+            etiket = "İşaretlenen alerjenlerden sonra menüde ürün kalmadı.";
+        else if (sonuc.YedekMod)
+            etiket = "Yedek mod: bağlantı yoksa devreye giren basit mod, istekteki kelimeleri menüde arar." +
+                (sonuc.YedekNedeni != null ? $" ({sonuc.YedekNedeni})" : string.Empty);
+        else
+            etiket = "Öneriler yapay zeka (Gemini) tarafından üretildi, menüyle karşılaştırıldı.";
+
+        if (sonuc.Oneriler.Count == 0 && sonuc.Kaynak != null)
+            etiket = "Uygun ürün bulunamadı. " + etiket;
+
+        lblKaynak.Text = etiket;
+        DugmeleriAyarla();
+    }
+
+    private void btnOneriEkle_Click(object sender, EventArgs e)
+    {
+        OneriyiEkle();
+    }
+
+    private void gridViewOneriler_DoubleClick(object sender, EventArgs e)
+    {
+        if (btnOneriEkle.Enabled)
+            OneriyiEkle();
+    }
+
+    private void OneriyiEkle()
+    {
+        if (gridViewOneriler.GetFocusedRow() is not OneriSatiri oneri)
+        {
+            Uyar("Uyarı", "Önce listeden bir öneri seçin.");
+            return;
+        }
+
+        UrunuSipariseEkle(oneri.UrunId, 1);
+    }
+
     private void btnIptal_Click(object sender, EventArgs e)
     {
         DialogResult cevap = XtraMessageBox.Show(
@@ -431,6 +555,16 @@ public partial class SiparisForm : XtraForm
         public string Ad { get; set; } = string.Empty;
         public string Kategori { get; set; } = string.Empty;
         public decimal Fiyat { get; set; }
+    }
+
+    /// <summary>Menü asistanının öneri listesinde görünen satır.</summary>
+    private class OneriSatiri
+    {
+        public int UrunId { get; set; }
+        public string Ad { get; set; } = string.Empty;
+        public decimal Fiyat { get; set; }
+        public string Alerjenler { get; set; } = string.Empty;
+        public string Gerekce { get; set; } = string.Empty;
     }
 
     /// <summary>Sipariş kalemleri listesinde görünen satır.</summary>

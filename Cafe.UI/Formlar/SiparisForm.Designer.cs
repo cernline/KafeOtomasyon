@@ -49,6 +49,20 @@ partial class SiparisForm
         txtKupon = new DevExpress.XtraEditors.TextEdit();
         lblKupon = new DevExpress.XtraEditors.LabelControl();
         btnKalemCikar = new DevExpress.XtraEditors.SimpleButton();
+        groupAsistan = new DevExpress.XtraEditors.GroupControl();
+        lblIstek = new DevExpress.XtraEditors.LabelControl();
+        txtIstek = new DevExpress.XtraEditors.TextEdit();
+        lblHaric = new DevExpress.XtraEditors.LabelControl();
+        chkSut = new DevExpress.XtraEditors.CheckEdit();
+        chkGluten = new DevExpress.XtraEditors.CheckEdit();
+        chkKuruyemis = new DevExpress.XtraEditors.CheckEdit();
+        chkYumurta = new DevExpress.XtraEditors.CheckEdit();
+        btnOner = new DevExpress.XtraEditors.SimpleButton();
+        lblKaynak = new DevExpress.XtraEditors.LabelControl();
+        gridOneriler = new DevExpress.XtraGrid.GridControl();
+        gridViewOneriler = new DevExpress.XtraGrid.Views.Grid.GridView();
+        btnOneriEkle = new DevExpress.XtraEditors.SimpleButton();
+        lblAlerjenNotu = new DevExpress.XtraEditors.LabelControl();
         ((System.ComponentModel.ISupportInitialize)panelUst).BeginInit();
         panelUst.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)lookUpPersonel.Properties).BeginInit();
@@ -69,6 +83,15 @@ partial class SiparisForm
         ((System.ComponentModel.ISupportInitialize)calcTutar.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)radioOdeme.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtKupon.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)groupAsistan).BeginInit();
+        groupAsistan.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)txtIstek.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)chkSut.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)chkGluten.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)chkKuruyemis.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)chkYumurta.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)gridOneriler).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)gridViewOneriler).BeginInit();
         SuspendLayout();
         //
         // panelUst
@@ -405,12 +428,160 @@ partial class SiparisForm
         lblToplam.TabIndex = 12;
         lblToplam.Text = "Kalan: 0,00 ₺";
         //
+        // groupAsistan
+        //
+        groupAsistan.Controls.Add(lblAlerjenNotu);
+        groupAsistan.Controls.Add(btnOneriEkle);
+        groupAsistan.Controls.Add(gridOneriler);
+        groupAsistan.Controls.Add(lblKaynak);
+        groupAsistan.Controls.Add(btnOner);
+        groupAsistan.Controls.Add(chkYumurta);
+        groupAsistan.Controls.Add(chkKuruyemis);
+        groupAsistan.Controls.Add(chkGluten);
+        groupAsistan.Controls.Add(chkSut);
+        groupAsistan.Controls.Add(lblHaric);
+        groupAsistan.Controls.Add(txtIstek);
+        groupAsistan.Controls.Add(lblIstek);
+        groupAsistan.Dock = DockStyle.Right;
+        groupAsistan.Location = new Point(1200, 56);
+        groupAsistan.Name = "groupAsistan";
+        groupAsistan.Size = new Size(350, 644);
+        groupAsistan.TabIndex = 3;
+        groupAsistan.Text = "Menü Asistanı";
+        //
+        // lblIstek
+        //
+        lblIstek.Location = new Point(12, 34);
+        lblIstek.Name = "lblIstek";
+        lblIstek.Size = new Size(110, 15);
+        lblIstek.TabIndex = 0;
+        lblIstek.Text = "Müşteri ne istiyor?";
+        //
+        // txtIstek
+        //
+        txtIstek.Location = new Point(12, 54);
+        txtIstek.Name = "txtIstek";
+        txtIstek.Properties.MaxLength = 200;
+        txtIstek.Properties.NullValuePrompt = "örn. sütsüz, tatlı bir şey";
+        txtIstek.Size = new Size(326, 22);
+        txtIstek.TabIndex = 1;
+        txtIstek.KeyDown += txtIstek_KeyDown;
+        //
+        // lblHaric
+        //
+        lblHaric.Location = new Point(12, 86);
+        lblHaric.Name = "lblHaric";
+        lblHaric.Size = new Size(140, 15);
+        lblHaric.TabIndex = 2;
+        lblHaric.Text = "Bunları içermesin:";
+        //
+        // chkSut
+        //
+        chkSut.Location = new Point(12, 106);
+        chkSut.Name = "chkSut";
+        chkSut.Properties.Caption = "Süt";
+        chkSut.Size = new Size(60, 20);
+        chkSut.TabIndex = 3;
+        //
+        // chkGluten
+        //
+        chkGluten.Location = new Point(76, 106);
+        chkGluten.Name = "chkGluten";
+        chkGluten.Properties.Caption = "Gluten";
+        chkGluten.Size = new Size(72, 20);
+        chkGluten.TabIndex = 4;
+        //
+        // chkKuruyemis
+        //
+        chkKuruyemis.Location = new Point(152, 106);
+        chkKuruyemis.Name = "chkKuruyemis";
+        chkKuruyemis.Properties.Caption = "Kuruyemiş";
+        chkKuruyemis.Size = new Size(90, 20);
+        chkKuruyemis.TabIndex = 5;
+        //
+        // chkYumurta
+        //
+        chkYumurta.Location = new Point(246, 106);
+        chkYumurta.Name = "chkYumurta";
+        chkYumurta.Properties.Caption = "Yumurta";
+        chkYumurta.Size = new Size(90, 20);
+        chkYumurta.TabIndex = 6;
+        //
+        // btnOner
+        //
+        btnOner.Location = new Point(12, 136);
+        btnOner.Name = "btnOner";
+        btnOner.Size = new Size(140, 28);
+        btnOner.TabIndex = 7;
+        btnOner.Text = "Öneri Al";
+        btnOner.Click += btnOner_Click;
+        //
+        // lblKaynak
+        //
+        lblKaynak.Appearance.Options.UseTextOptions = true;
+        lblKaynak.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+        lblKaynak.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+        lblKaynak.Location = new Point(12, 172);
+        lblKaynak.Name = "lblKaynak";
+        lblKaynak.Size = new Size(326, 48);
+        lblKaynak.TabIndex = 8;
+        lblKaynak.Text = "İsteği yazıp \"Öneri Al\" düğmesine basın. Öneriler yalnızca aktif menüden gelir.";
+        //
+        // gridOneriler
+        //
+        gridOneriler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        gridOneriler.Location = new Point(12, 224);
+        gridOneriler.MainView = gridViewOneriler;
+        gridOneriler.Name = "gridOneriler";
+        gridOneriler.Size = new Size(326, 276);
+        gridOneriler.TabIndex = 9;
+        gridOneriler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridViewOneriler });
+        //
+        // gridViewOneriler
+        //
+        gridViewOneriler.GridControl = gridOneriler;
+        gridViewOneriler.Name = "gridViewOneriler";
+        gridViewOneriler.OptionsBehavior.Editable = false;
+        gridViewOneriler.OptionsView.ShowGroupPanel = false;
+        gridViewOneriler.OptionsView.ShowIndicator = false;
+        gridViewOneriler.OptionsView.ShowPreview = true;
+        gridViewOneriler.OptionsView.AutoCalcPreviewLineCount = true;
+        gridViewOneriler.PreviewFieldName = "Gerekce";
+        gridViewOneriler.DoubleClick += gridViewOneriler_DoubleClick;
+        //
+        // btnOneriEkle
+        //
+        btnOneriEkle.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnOneriEkle.ImageOptions.ImageUri.Uri = "Add;Size16x16";
+        btnOneriEkle.Location = new Point(12, 508);
+        btnOneriEkle.Name = "btnOneriEkle";
+        btnOneriEkle.Size = new Size(200, 28);
+        btnOneriEkle.TabIndex = 10;
+        btnOneriEkle.Text = "Seçileni Siparişe Ekle";
+        btnOneriEkle.Click += btnOneriEkle_Click;
+        //
+        // lblAlerjenNotu
+        //
+        lblAlerjenNotu.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        lblAlerjenNotu.Appearance.ForeColor = Color.DimGray;
+        lblAlerjenNotu.Appearance.Options.UseForeColor = true;
+        lblAlerjenNotu.Appearance.Options.UseTextOptions = true;
+        lblAlerjenNotu.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+        lblAlerjenNotu.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+        lblAlerjenNotu.Location = new Point(12, 544);
+        lblAlerjenNotu.Name = "lblAlerjenNotu";
+        lblAlerjenNotu.Size = new Size(326, 90);
+        lblAlerjenNotu.TabIndex = 11;
+        lblAlerjenNotu.Text = "Alerjen bilgisi personelin girdiği veriye dayanır, yapay zekadan gelmez. " +
+            "İşaretlenen alerjenleri içeren ürünler öneriye hiç katılmaz. Öneriler sağlık tavsiyesi değildir.";
+        //
         // SiparisForm
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1200, 700);
+        ClientSize = new Size(1550, 700);
         Controls.Add(groupSiparis);
+        Controls.Add(groupAsistan);
         Controls.Add(groupUrunler);
         Controls.Add(panelUst);
         Name = "SiparisForm";
@@ -440,6 +611,16 @@ partial class SiparisForm
         ((System.ComponentModel.ISupportInitialize)calcTutar.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)radioOdeme.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtKupon.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)groupAsistan).EndInit();
+        groupAsistan.ResumeLayout(false);
+        groupAsistan.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)txtIstek.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)chkSut.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)chkGluten.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)chkKuruyemis.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)chkYumurta.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)gridOneriler).EndInit();
+        ((System.ComponentModel.ISupportInitialize)gridViewOneriler).EndInit();
         ResumeLayout(false);
     }
 
@@ -477,4 +658,18 @@ partial class SiparisForm
     private DevExpress.XtraEditors.SimpleButton btnAdisyon;
     private DevExpress.XtraEditors.LabelControl lblToplamlar;
     private DevExpress.XtraEditors.LabelControl lblToplam;
+    private DevExpress.XtraEditors.GroupControl groupAsistan;
+    private DevExpress.XtraEditors.LabelControl lblIstek;
+    private DevExpress.XtraEditors.TextEdit txtIstek;
+    private DevExpress.XtraEditors.LabelControl lblHaric;
+    private DevExpress.XtraEditors.CheckEdit chkSut;
+    private DevExpress.XtraEditors.CheckEdit chkGluten;
+    private DevExpress.XtraEditors.CheckEdit chkKuruyemis;
+    private DevExpress.XtraEditors.CheckEdit chkYumurta;
+    private DevExpress.XtraEditors.SimpleButton btnOner;
+    private DevExpress.XtraEditors.LabelControl lblKaynak;
+    private DevExpress.XtraGrid.GridControl gridOneriler;
+    private DevExpress.XtraGrid.Views.Grid.GridView gridViewOneriler;
+    private DevExpress.XtraEditors.SimpleButton btnOneriEkle;
+    private DevExpress.XtraEditors.LabelControl lblAlerjenNotu;
 }
