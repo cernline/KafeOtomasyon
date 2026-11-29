@@ -8,7 +8,7 @@ public class GeminiAyarlari
 {
     public string? ApiKey { get; set; }
 
-    public string Model { get; set; } = "gemini-2.5-flash";
+    public string Model { get; set; } = "gemini-3.5-flash-lite";
 
     /// <summary>Bir çağrı için en fazla bekleme süresi (saniye).</summary>
     public double ZamanAsimiSaniye { get; set; } = 10;
