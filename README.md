@@ -76,6 +76,12 @@ Menü asistanı, sipariş ekranının sağındaki paneldir. İstek ve aktif men�
 
 Rapor asistanına "Bu hafta en çok ne sattık?", "Dün cirom ne kadardı?" gibi sorular yazılır. Gemini soruyu yalnızca rapor türü, gün sayısı (bugün dahil) ve satır sınırından oluşan bir JSON'a çevirir. Program bu değerleri denetler (tür listede olmalı, gün 1-90, sınır 1-20); uymazsa "Bu soruyu anlayamadım" der. Yapay zekanın yazdığı hiçbir metin sorguya dönüşmez, sayıları `RaporServisi` hesaplar. Sonuç Gemini'ye geri gönderilip kısa bir cümleye çevrilir; cümlede hesapta olmayan bir sayı varsa ya da Gemini'ye ulaşılamazsa programın kendi şablon cümlesi gösterilir. Yedek modda soru anahtar kelimelerle eşlenir.
 
+| Adisyon fişi (sipariş ekranından) | Gün sonu raporu (rapor ekranından) |
+|---|---|
+| ![Adisyon önizleme](docs/ekran-goruntuleri/27-adisyon-onizleme.png) | ![Gün sonu önizleme](docs/ekran-goruntuleri/28-gun-sonu-onizleme.png) |
+
+Adisyon fişi 80 mm rulo kâğıda, gün sonu raporu A4'e göre hazırlanır. Önizleme penceresinden yazdırılabilir ya da PDF olarak kaydedilebilir. Örnek veriyle alınmış PDF'ler: [adisyon-ornek.pdf](docs/ornek-raporlar/adisyon-ornek.pdf), [gun-sonu-ornek.pdf](docs/ornek-raporlar/gun-sonu-ornek.pdf). Raporlardaki kırmızı İngilizce not, DevExpress deneme sürümünün eklediği yazıdır.
+
 Diğer ekranlar (kategori, kupon, müşteri ve geçmiş siparişleri, personel, masa, doğrulama, silme engeli, geçersiz kupon, yetersiz stok, ödeme, kritik stok uyarısı) `docs/ekran-goruntuleri` klasöründe.
 
 ## Durum
@@ -88,6 +94,6 @@ Geliştirme aşamasında.
 - [x] Sipariş, stok, indirim ve ödeme servisleri
 - [x] DevExpress arayüzü: ana ekran ve masa planı, sipariş ekranı, tanım ekranları (kategori, ürün ve reçete, malzeme ve stok, kupon, müşteri, personel, masa), kritik stok uyarısı
 - [x] Rapor ekranı: tarih aralığına göre ciro, kapanan ve iptal edilen sipariş sayısı, saatlik yoğunluk ve en çok satan ürünler grafikleri
-- [ ] Yazdırılabilir raporlar (adisyon fişi, gün sonu)
+- [x] Yazdırılabilir raporlar (adisyon fişi, gün sonu)
 - [x] Yapay zeka: menü asistanı (sipariş ekranında öneri, alerjen filtresi, siparişe ekleme)
 - [x] Yapay zeka: doğal dille rapor (rapor ekranında soru kutusu, niyet doğrulama, şablon cümleye düşme)
