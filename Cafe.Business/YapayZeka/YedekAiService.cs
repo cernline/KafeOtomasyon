@@ -44,18 +44,20 @@ public class YedekAiService : IAiService
         var kelimeler = Kelimeler(soru);
         var niyet = new RaporNiyeti();
 
-        if (s.Contains("en çok") || s.Contains("çok sat"))
-            niyet.Tur = RaporTuru.EnCokSatan;
-        else if (s.Contains("ciro") || s.Contains("kazan"))
-            niyet.Tur = RaporTuru.GunlukCiro;
-        else if (s.Contains("yoğun") || s.Contains("saat"))
-            niyet.Tur = RaporTuru.SaatlikYogunluk;
-        else if (s.Contains("personel") || s.Contains("garson"))
+        // Daha belirgin kelimeler önce bakılır: "en çok satış yapan personel" personel sorusudur,
+        // "en çok fire" fire sorusudur; "en çok" tek başına en çok satan ürün demektir.
+        if (s.Contains("personel") || s.Contains("garson"))
             niyet.Tur = RaporTuru.PersonelSatisi;
         else if (s.Contains("fire"))
             niyet.Tur = RaporTuru.Fire;
         else if (s.Contains("stok"))
             niyet.Tur = RaporTuru.KritikStok;
+        else if (s.Contains("en çok") || s.Contains("çok sat"))
+            niyet.Tur = RaporTuru.EnCokSatan;
+        else if (s.Contains("ciro") || s.Contains("kazan"))
+            niyet.Tur = RaporTuru.GunlukCiro;
+        else if (s.Contains("yoğun") || s.Contains("saat"))
+            niyet.Tur = RaporTuru.SaatlikYogunluk;
 
         // Gün sayısı bugün dahil sayılır: "dün" sorusu dünü de içine alsın diye 2 gün.
         if (s.Contains("bugün"))

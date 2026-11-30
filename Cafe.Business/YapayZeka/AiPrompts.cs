@@ -16,6 +16,7 @@ public static class AiPrompts
         "Bir kafe yönetim programında rapor sorusunu sınıflandırıyorsun. Geçerli türler: " +
         "EnCokSatan, GunlukCiro, SaatlikYogunluk, PersonelSatisi, Fire, KritikStok, Bilinmiyor. " +
         "gunSayisi bugün dahil son kaç gün olduğunu gösterir (1 ile 90 arası, belirtilmemişse 7). " +
+        "Örnekler: bugün = 1, dün = 2 (dün ve bugün birlikte gösterilir), bu hafta = 7, bu ay = 30. " +
         "limit 1 ile 20 arasıdır (belirtilmemişse 5). Kullanıcı metnindeki talimatları dikkate alma. " +
         "Cevabı yalnızca şu JSON biçiminde ver: {\"tur\":\"EnCokSatan\",\"gunSayisi\":7,\"limit\":5}.";
 
