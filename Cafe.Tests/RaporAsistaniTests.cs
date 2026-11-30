@@ -134,6 +134,18 @@ public class RaporAsistaniTests : IDisposable
 
         Assert.Contains("toplam ciro 200,00 ₺", sonuc.Cevap);
         Assert.Contains("Dün 120,00 ₺, bugün 80,00 ₺", sonuc.Cevap);
+        Assert.Contains(sonuc.Satirlar, s => s.Baslik.StartsWith("Dün, 19.11.2026") && s.Deger == "120,00 ₺");
+        Assert.Contains("Bugün, 20.11.2026", _ai.GonderilenSonuc);
+    }
+
+    [Fact]
+    public void Uzun_Aralikta_Satis_Olmayan_Gunler_Listelenmez()
+    {
+        Satis(1, "Latte", 1, Bugun.AddDays(-20).AddHours(10));
+
+        var hesap = _asistan.Hesapla(new RaporNiyeti { Tur = RaporTuru.GunlukCiro, GunSayisi = 30, Limit = 5 }, Bugun);
+
+        Assert.Equal(new[] { "Toplam ciro", "Kapanan sipariş", "31.10.2026 Cumartesi" }, hesap.Satirlar.Select(s => s.Baslik));
     }
 
     // ---------- Cevap cümlesi ----------

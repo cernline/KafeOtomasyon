@@ -244,11 +244,16 @@ public class RaporAsistani
 
         Ekle(hesap, "Toplam ciro", Para(toplam));
         Ekle(hesap, "Kapanan sipariş", siparis.ToString(Turkce));
-        // Günlük satırlar yeniden eskiye; "dün" sorusunda dünün cirosu ayrıca görünür.
+        // Günlük satırlar yeniden eskiye; "dün" sorusunda dünün cirosu ayrıca ve adıyla görünür.
+        // Bir haftadan uzun aralıkta satış olmayan günler listeyi uzatmasın diye yazılmaz.
         if (niyet.GunSayisi > 1)
         {
             foreach (var gun in gunler.OrderByDescending(g => g.Key))
-                Ekle(hesap, gun.Key.ToString("dd.MM.yyyy dddd", Turkce), Para(gun.Value));
+            {
+                if (niyet.GunSayisi > 7 && gun.Value == 0)
+                    continue;
+                Ekle(hesap, GunAdi(gun.Key, hesap.Bitis), Para(gun.Value));
+            }
         }
 
         hesap.Sablon = $"{aralik} toplam ciro {Para(toplam)}, kapanan sipariş {siparis}.";
@@ -325,6 +330,17 @@ public class RaporAsistani
     private static string Para(decimal tutar) => tutar.ToString("N2", Turkce) + " ₺";
 
     private static string Miktar(decimal miktar) => miktar.ToString("0.##", Turkce);
+
+    /// <summary>"Bugün, 30.11.2026 Pazartesi" ya da "Dün, 29.11.2026 Pazar" gibi gün yazısı.</summary>
+    private static string GunAdi(DateTime gun, DateTime bugun)
+    {
+        string tarih = gun.ToString("dd.MM.yyyy dddd", Turkce);
+        if (gun == bugun)
+            return "Bugün, " + tarih;
+        if (gun == bugun.AddDays(-1))
+            return "Dün, " + tarih;
+        return tarih;
+    }
 
     private static string SaatAraligi(int saat) => $"{saat:00}:00-{saat + 1:00}:00";
 }
