@@ -1,4 +1,5 @@
 using Cafe.Business.Raporlar;
+using Cafe.Business.YapayZeka;
 using Cafe.Data;
 using Cafe.UI.Raporlar;
 using DevExpress.XtraCharts;
@@ -8,7 +9,7 @@ namespace Cafe.UI.Formlar;
 
 /// <summary>
 /// Rapor ekranı: seçilen tarih aralığının cirosu, sipariş ve iptal sayısı,
-/// saatlik yoğunluk grafiği ve en çok satan ürünler grafiği.
+/// saatlik yoğunluk grafiği, en çok satan ürünler grafiği ve doğal dille soru soran rapor asistanı.
 /// Bütün hesaplar RaporServisi'nde, form yalnızca sonucu gösterir.
 /// </summary>
 public partial class RaporForm : XtraForm
@@ -149,6 +150,83 @@ public partial class RaporForm : XtraForm
         seri.Label.TextPattern = "{A}: {V}";
         chartEnCokSatanlar.Series.Add(seri);
     }
+
+    /// <summary>
+    /// Rapor asistanı: soruyu yapay zeka (tür, gün sayısı, limit) niyetine çevirir,
+    /// kod bu niyeti doğrular ve RaporServisi ile hesaplar. Bekleme sırasında ProgressPanel görünür.
+    /// </summary>
+    private async void btnSor_Click(object sender, EventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(txtSoru.Text))
+        {
+            XtraMessageBox.Show("Bir soru yazın (örn. Bu hafta en çok ne sattık?).", "Eksik bilgi",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            txtSoru.Focus();
+            return;
+        }
+
+        try
+        {
+            var asistan = new RaporAsistani(_context, Uygulama.AiServisi);
+            string soru = txtSoru.Text;
+
+            RaporAsistaniSonucu sonuc = await YapayZekaBekleme.CalistirAsync(this, btnSor,
+                () => asistan.CevaplaAsync(soru, DateTime.Today), "Soru inceleniyor...");
+
+            CevabiGoster(sonuc);
+        }
+        catch (Exception ex)
+        {
+            XtraMessageBox.Show("Soru cevaplanamadı.\n\n" + ex.Message, "Hata",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void txtSoru_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.Enter && btnSor.Enabled)
+        {
+            e.SuppressKeyPress = true;
+            btnSor_Click(sender, e);
+        }
+    }
+
+    /// <summary>Cevap cümlesini, ayrıntı satırlarını ve cevabın nereden geldiğini yazar.</summary>
+    private void CevabiGoster(RaporAsistaniSonucu sonuc)
+    {
+        lblCevap.Text = sonuc.Cevap;
+
+        gridCevap.DataSource = sonuc.Satirlar;
+        gridViewCevap.PopulateColumns();
+        if (gridViewCevap.Columns["Baslik"] != null)
+        {
+            gridViewCevap.Columns["Baslik"].Caption = sonuc.Niyet != null ? TurAdi(sonuc.Niyet.Tur) : "Ayrıntı";
+            gridViewCevap.Columns["Deger"].Caption = "Değer";
+        }
+        gridViewCevap.BestFitColumns();
+
+        string neden = sonuc.YedekNedeni != null ? $" ({sonuc.YedekNedeni})" : string.Empty;
+        if (sonuc.YedekMod)
+            lblCevapKaynak.Text = "Yedek mod: bağlantı yoksa devreye giren basit mod, soruyu anahtar kelimelerle eşler; " +
+                                  "cevap şablon cümledir." + neden;
+        else if (!sonuc.Anlasildi)
+            lblCevapKaynak.Text = "Yapay zeka (Gemini) soruyu geçerli bir rapora çeviremedi." + neden;
+        else if (sonuc.SablonKullanildi)
+            lblCevapKaynak.Text = "Soru yapay zeka (Gemini) ile anlaşıldı, sayılar rapor servisinden; cümle şablonla yazıldı." + neden;
+        else
+            lblCevapKaynak.Text = "Yapay zeka (Gemini) tarafından üretildi. Sayılar rapor servisinden hesaplandı.";
+    }
+
+    private static string TurAdi(RaporTuru tur) => tur switch
+    {
+        RaporTuru.EnCokSatan => "En çok satan",
+        RaporTuru.GunlukCiro => "Ciro",
+        RaporTuru.SaatlikYogunluk => "Saat",
+        RaporTuru.PersonelSatisi => "Personel",
+        RaporTuru.Fire => "Fire",
+        RaporTuru.KritikStok => "Kritik stok",
+        _ => "Ayrıntı"
+    };
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
