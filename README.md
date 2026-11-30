@@ -68,7 +68,13 @@ Beklenmeyen hatalar kullanıcıya mesajla gösterilir, ayrıntısı aynı klasö
 |---|
 | ![Menü asistanı](docs/ekran-goruntuleri/25-menu-asistani.png) |
 
-Menü asistanı, sipariş ekranının sağındaki paneldir. İstek ve aktif menü (ürün adı, kategori, alerjenler) Gemini'ye gönderilir; işaretlenen alerjenleri içeren ürünler hiç gönderilmez. Gelen öneriler menüyle karşılaştırılır, menüde olmayan ürün gösterilmez. Alerjen bilgisi veritabanından gösterilir. Anahtar yoksa ya da Gemini'ye ulaşılamazsa yedek mod devreye girer; bu, istekteki kelimeleri menüde arayan basit bir moddur ve ekranda "Yedek mod" yazar. Görüntüdeki öneri bu moddan alınmıştır.
+Menü asistanı, sipariş ekranının sağındaki paneldir. İstek ve aktif menü (ürün adı, kategori, alerjenler) Gemini'ye gönderilir; işaretlenen alerjenleri içeren ürünler hiç gönderilmez. Gelen öneriler menüyle karşılaştırılır, menüde olmayan ürün gösterilmez. Alerjen bilgisi veritabanından gösterilir. Anahtar yoksa ya da Gemini'ye ulaşılamazsa yedek mod devreye girer; bu, istekteki kelimeleri menüde arayan basit bir moddur ve ekranda "Yedek mod" yazar. Görüntüdeki öneri Gemini'den alınmıştır.
+
+| Rapor asistanı (rapor ekranında) |
+|---|
+| ![Rapor asistanı](docs/ekran-goruntuleri/26-rapor-asistani.png) |
+
+Rapor asistanına "Bu hafta en çok ne sattık?", "Dün cirom ne kadardı?" gibi sorular yazılır. Gemini soruyu yalnızca rapor türü, gün sayısı (bugün dahil) ve satır sınırından oluşan bir JSON'a çevirir. Program bu değerleri denetler (tür listede olmalı, gün 1-90, sınır 1-20); uymazsa "Bu soruyu anlayamadım" der. Yapay zekanın yazdığı hiçbir metin sorguya dönüşmez, sayıları `RaporServisi` hesaplar. Sonuç Gemini'ye geri gönderilip kısa bir cümleye çevrilir; cümlede hesapta olmayan bir sayı varsa ya da Gemini'ye ulaşılamazsa programın kendi şablon cümlesi gösterilir. Yedek modda soru anahtar kelimelerle eşlenir.
 
 Diğer ekranlar (kategori, kupon, müşteri ve geçmiş siparişleri, personel, masa, doğrulama, silme engeli, geçersiz kupon, yetersiz stok, ödeme, kritik stok uyarısı) `docs/ekran-goruntuleri` klasöründe.
 
@@ -84,4 +90,4 @@ Geliştirme aşamasında.
 - [x] Rapor ekranı: tarih aralığına göre ciro, kapanan ve iptal edilen sipariş sayısı, saatlik yoğunluk ve en çok satan ürünler grafikleri
 - [ ] Yazdırılabilir raporlar (adisyon fişi, gün sonu)
 - [x] Yapay zeka: menü asistanı (sipariş ekranında öneri, alerjen filtresi, siparişe ekleme)
-- [ ] Yapay zeka: doğal dille rapor
+- [x] Yapay zeka: doğal dille rapor (rapor ekranında soru kutusu, niyet doğrulama, şablon cümleye düşme)
