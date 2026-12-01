@@ -227,6 +227,89 @@ public class YapayZekaTests
         Assert.Throws<AiYanitiGecersizException>(() => niyet.Dogrula());
     }
 
+    // ---------- Niyet sınırları: uç durumlar ----------
+
+    [Theory]
+    [InlineData(0, 5)]
+    [InlineData(91, 5)]
+    [InlineData(-1, 5)]
+    [InlineData(7, 0)]
+    [InlineData(7, 21)]
+    [InlineData(7, -3)]
+    public void Rapor_Niyeti_Sinirin_Bir_Disinda_Gecersizdir(int gun, int limit)
+    {
+        var niyet = new RaporNiyeti { Tur = RaporTuru.GunlukCiro, GunSayisi = gun, Limit = limit };
+
+        Assert.Throws<AiYanitiGecersizException>(() => niyet.Dogrula());
+    }
+
+    [Theory]
+    [InlineData(1, 5)]
+    [InlineData(90, 5)]
+    [InlineData(7, 1)]
+    [InlineData(7, 20)]
+    public void Rapor_Niyeti_Sinirin_Kendisinde_Gecerlidir(int gun, int limit)
+    {
+        var niyet = new RaporNiyeti { Tur = RaporTuru.GunlukCiro, GunSayisi = gun, Limit = limit };
+
+        Assert.Null(Record.Exception(() => niyet.Dogrula()));
+    }
+
+    [Theory]
+    [InlineData("{\"tur\":\"GunlukCiro\",\"gunSayisi\":1,\"limit\":1}", RaporTuru.GunlukCiro, 1, 1)]
+    [InlineData("{\"tur\":\"enCokSatan\",\"gunSayisi\":90,\"limit\":20}", RaporTuru.EnCokSatan, 90, 20)]
+    public async Task Gemini_Sinirdaki_Gun_Ve_Limiti_Kabul_Eder(string json, RaporTuru tur, int gun, int limit)
+    {
+        var servis = GeminiOlustur(new SahteHandler(GeminiCevabi(json)));
+
+        var sonuc = await servis.RaporNiyetiBelirleAsync("soru");
+
+        Assert.Equal(tur, sonuc.Deger.Tur);
+        Assert.Equal(gun, sonuc.Deger.GunSayisi);
+        Assert.Equal(limit, sonuc.Deger.Limit);
+    }
+
+    [Theory]
+    [InlineData("{\"tur\":\"GunlukCiro\",\"gunSayisi\":0,\"limit\":5}")]
+    [InlineData("{\"tur\":\"GunlukCiro\",\"gunSayisi\":91,\"limit\":5}")]
+    [InlineData("{\"tur\":\"EnCokSatan\",\"gunSayisi\":7,\"limit\":0}")]
+    [InlineData("{\"tur\":\"EnCokSatan\",\"gunSayisi\":7,\"limit\":21}")]
+    [InlineData("{\"tur\":\"Siparisler\",\"gunSayisi\":7,\"limit\":5}")]
+    [InlineData("{\"tur\":\"3\",\"gunSayisi\":7,\"limit\":5}")]
+    [InlineData("{\"tur\":2,\"gunSayisi\":7,\"limit\":5}")]
+    [InlineData("{\"gunSayisi\":7,\"limit\":5}")]
+    [InlineData("{\"tur\":\"GunlukCiro\",\"gunSayisi\":\"yedi\",\"limit\":5}")]
+    [InlineData("{\"tur\":\"GunlukCiro\",\"gunSayisi\":7.5,\"limit\":5}")]
+    [InlineData("[{\"tur\":\"GunlukCiro\"}]")]
+    public async Task Gemini_Sinir_Disi_Ya_Da_Bilinmeyen_Niyeti_Reddeder(string json)
+    {
+        var servis = GeminiOlustur(new SahteHandler(GeminiCevabi(json)));
+
+        await Assert.ThrowsAsync<AiYanitiGecersizException>(() => servis.RaporNiyetiBelirleAsync("soru"));
+    }
+
+    [Fact]
+    public async Task Yedekli_Servis_Sinir_Disi_Niyette_Yedege_Gecer_Yedek_Niyet_Sinir_Icindedir()
+    {
+        var handler = new SahteHandler(GeminiCevabi("{\"tur\":\"GunlukCiro\",\"gunSayisi\":91,\"limit\":5}"));
+        var servis = new YedekliAiService(GeminiOlustur(handler), new YedekAiService());
+
+        var sonuc = await servis.RaporNiyetiBelirleAsync("Bu ay cirom ne kadar?");
+
+        Assert.Equal(AiKaynagi.Yedek, sonuc.Kaynak);
+        Assert.Equal("Gemini cevabı geçersizdi", sonuc.YedekNedeni);
+        Assert.True(RaporAsistani.NiyetGecerliMi(sonuc.Deger));
+    }
+
+    [Fact]
+    public async Task Yedek_Servis_Bos_Menude_Bos_Liste_Doner()
+    {
+        var sonuc = await new YedekAiService().MenuOnerisiAlAsync("tatlı", new List<MenuUrunu>());
+
+        Assert.Empty(sonuc.Deger);
+        Assert.Equal(AiKaynagi.Yedek, sonuc.Kaynak);
+    }
+
     // ---------- Yardımcılar ----------
 
     private static GeminiAiService GeminiOlustur(SahteHandler handler, string? anahtar = DenemeAnahtari,

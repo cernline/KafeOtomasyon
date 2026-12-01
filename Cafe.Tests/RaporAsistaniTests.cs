@@ -94,7 +94,82 @@ public class RaporAsistaniTests : IDisposable
         await Assert.ThrowsAsync<ArgumentException>(() => _asistan.CevaplaAsync(soru, Bugun));
     }
 
+    [Theory]
+    [InlineData(0, 5)]
+    [InlineData(91, 5)]
+    [InlineData(7, 0)]
+    [InlineData(7, 21)]
+    public async Task Sinirin_Bir_Disindaki_Niyette_Hesap_Ve_Ozet_Yapilmaz(int gun, int limit)
+    {
+        Satis(1, "Latte", 2, Bugun.AddHours(10));
+        _ai.Niyet = new RaporNiyeti { Tur = RaporTuru.EnCokSatan, GunSayisi = gun, Limit = limit };
+
+        var sonuc = await _asistan.CevaplaAsync("En çok ne sattık?", Bugun);
+
+        Assert.False(sonuc.Anlasildi);
+        Assert.Equal(RaporAsistani.AnlasilamadiMesaji, sonuc.Cevap);
+        Assert.Empty(sonuc.Satirlar);
+        Assert.Null(_ai.GonderilenSonuc);
+    }
+
+    [Fact]
+    public async Task Yedek_Moddan_Bilinmeyen_Tur_Gelirse_Anlayamadim_Der_Ve_Kaynagi_Korur()
+    {
+        _ai.Kaynak = AiKaynagi.Yedek;
+        _ai.Niyet = new RaporNiyeti { Tur = RaporTuru.Bilinmiyor, GunSayisi = 7, Limit = 5 };
+
+        var sonuc = await _asistan.CevaplaAsync("Hava nasıl olacak?", Bugun);
+
+        Assert.False(sonuc.Anlasildi);
+        Assert.Equal(RaporAsistani.AnlasilamadiMesaji, sonuc.Cevap);
+        Assert.Equal(AiKaynagi.Yedek, sonuc.NiyetKaynagi);
+        Assert.Null(_ai.GonderilenSonuc);
+    }
+
+    [Fact]
+    public async Task Soru_Uzunlugu_Sinirda_Kabul_Edilir_Bir_Fazlasinda_Hata_Verir()
+    {
+        _ai.Niyet = new RaporNiyeti { Tur = RaporTuru.GunlukCiro, GunSayisi = 1, Limit = 5 };
+        string sinirda = new string('a', RaporAsistani.EnFazlaSoruUzunlugu);
+
+        var sonuc = await _asistan.CevaplaAsync(sinirda, Bugun);
+
+        Assert.True(sonuc.Anlasildi);
+        await Assert.ThrowsAsync<ArgumentException>(() => _asistan.CevaplaAsync(sinirda + "a", Bugun));
+    }
+
     // ---------- Hesap ----------
+
+    [Fact]
+    public void Bir_Gunluk_Niyet_Yalnizca_Bugunu_Kapsar()
+    {
+        var hesap = _asistan.Hesapla(new RaporNiyeti { Tur = RaporTuru.GunlukCiro, GunSayisi = 1, Limit = 5 }, Bugun.AddHours(15));
+
+        Assert.Equal(Bugun, hesap.Baslangic);
+        Assert.Equal(Bugun, hesap.Bitis);
+    }
+
+    [Fact]
+    public void Doksan_Gunluk_Niyet_Bugun_Dahil_Doksan_Gunu_Kapsar()
+    {
+        var hesap = _asistan.Hesapla(new RaporNiyeti { Tur = RaporTuru.GunlukCiro, GunSayisi = 90, Limit = 5 }, Bugun);
+
+        Assert.Equal(Bugun.AddDays(-89), hesap.Baslangic);
+        Assert.Equal(90, (hesap.Bitis - hesap.Baslangic).Days + 1);
+    }
+
+    [Fact]
+    public async Task Bir_Gunluk_En_Cok_Satan_Dunun_Satisini_Saymaz_Limit_Yirmide_Calisir()
+    {
+        Satis(1, "Latte", 2, Bugun.AddHours(10));
+        Satis(2, "Çay", 4, Bugun.AddDays(-1).AddHours(11));
+        _ai.Niyet = new RaporNiyeti { Tur = RaporTuru.EnCokSatan, GunSayisi = 1, Limit = 20 };
+
+        var sonuc = await _asistan.CevaplaAsync("Bugün en çok ne sattık?", Bugun);
+
+        Assert.True(sonuc.Anlasildi);
+        Assert.Equal(new[] { "1. Latte" }, sonuc.Satirlar.Select(s => s.Baslik));
+    }
 
     [Fact]
     public void Gun_Sayisi_Bugun_Dahil_Geriye_Sayilir()

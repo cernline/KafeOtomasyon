@@ -193,6 +193,115 @@ public class MenuAsistaniTests
         Assert.Equal(Alerjen.Yok, MenuAsistani.IstektenAlerjenler("sütlü bir kahve"));
     }
 
+    // ---------- Uç durumlar ----------
+
+    [Fact]
+    public async Task Asistan_Yapay_Zeka_Bos_Liste_Donerse_Oneri_Yok_Ama_Kaynak_Bellidir()
+    {
+        using var db = new TestVeritabani(seedYukle: true);
+        var ai = new SahteAiService();
+        var asistan = new MenuAsistani(db.Context, ai);
+
+        var sonuc = await asistan.OneriAlAsync("pizza", Alerjen.Yok);
+
+        // Ürün elenmediği için soruldu; boş cevap "uygun ürün yok" durumundan kaynağıyla ayrılır.
+        Assert.NotNull(ai.GonderilenMenu);
+        Assert.Empty(sonuc.Oneriler);
+        Assert.Equal(AiKaynagi.Gemini, sonuc.Kaynak);
+        Assert.False(sonuc.YedekMod);
+    }
+
+    [Fact]
+    public void Dogrula_Bos_Elemani_Ve_Menude_Olmayan_Idleri_Atar()
+    {
+        using var db = new TestVeritabani(seedYukle: true);
+        var menu = db.Context.Urunler.Where(u => u.Ad == "Çay").ToList();
+        var oneriler = new List<MenuOnerisi>
+        {
+            null!,
+            new MenuOnerisi { UrunId = 0 },
+            new MenuOnerisi { UrunId = -1 },
+            new MenuOnerisi { UrunId = 9999 }
+        };
+
+        Assert.Empty(MenuAsistani.Dogrula(oneriler, menu));
+    }
+
+    [Fact]
+    public void Dogrula_Gerekcedeki_Bosluklari_Temizler()
+    {
+        using var db = new TestVeritabani(seedYukle: true);
+        var menu = db.Context.Urunler.Where(u => u.Ad == "Çay").ToList();
+        var oneriler = new List<MenuOnerisi> { new MenuOnerisi { UrunId = menu[0].Id, Gerekce = "  Sıcak ve hafif.  " } };
+
+        var oneri = Assert.Single(MenuAsistani.Dogrula(oneriler, menu));
+
+        Assert.Equal("Sıcak ve hafif.", oneri.Gerekce);
+    }
+
+    [Fact]
+    public async Task Asistan_Onay_Kutusu_Ve_Istekteki_Alerjeni_Birlikte_Uygular()
+    {
+        using var db = new TestVeritabani(seedYukle: true);
+        var ai = new SahteAiService();
+        var asistan = new MenuAsistani(db.Context, ai);
+
+        // Kutuda Gluten işaretli, istekte "sütsüz" yazıyor: ikisi birden elenmeli.
+        await asistan.OneriAlAsync("sütsüz bir şey", Alerjen.Gluten);
+
+        Assert.DoesNotContain(ai.GonderilenMenu!, u => u.Ad == "Latte");            // yalnızca süt
+        Assert.DoesNotContain(ai.GonderilenMenu!, u => u.Ad == "Tavuklu Sandviç");  // yalnızca gluten
+        Assert.DoesNotContain(ai.GonderilenMenu!, u => u.Ad == "Kaşarlı Tost");     // ikisi birden
+        Assert.Contains(ai.GonderilenMenu!, u => u.Ad == "Meyve Tabağı");
+    }
+
+    [Fact]
+    public async Task Asistan_Birden_Cok_Alerjenli_Urunu_Tek_Alerjen_Cakisinca_Eler()
+    {
+        using var db = new TestVeritabani(seedYukle: true);
+        var ai = new SahteAiService();
+        var asistan = new MenuAsistani(db.Context, ai);
+
+        await asistan.OneriAlAsync("tatlı", Alerjen.Kuruyemis);
+
+        // Brownie'de dört alerjen var, yalnızca kuruyemiş çakışıyor; yine de gönderilmez.
+        Assert.DoesNotContain(ai.GonderilenMenu!, u => u.Ad == "Brownie");
+        Assert.Contains(ai.GonderilenMenu!, u => u.Ad == "Cheesecake");
+    }
+
+    [Fact]
+    public async Task Asistan_Istekte_Yazan_Alerjeni_Iceren_Oneriyi_Yapay_Zeka_Gonderse_De_Atar()
+    {
+        using var db = new TestVeritabani(seedYukle: true);
+        int latteId = db.Context.Urunler.First(u => u.Ad == "Latte").Id;
+        int americanoId = db.Context.Urunler.First(u => u.Ad == "Americano").Id;
+        var ai = new SahteAiService
+        {
+            Cevap = new List<MenuOnerisi>
+            {
+                new MenuOnerisi { UrunId = latteId, Gerekce = "Kremalı." },
+                new MenuOnerisi { UrunId = americanoId, Gerekce = "Sütsüz kahve." }
+            }
+        };
+        var asistan = new MenuAsistani(db.Context, ai);
+
+        var sonuc = await asistan.OneriAlAsync("sütsüz bir kahve", Alerjen.Yok);
+
+        var oneri = Assert.Single(sonuc.Oneriler);
+        Assert.Equal(americanoId, oneri.UrunId);
+    }
+
+    [Theory]
+    [InlineData("GLUTENSİZ olsun", Alerjen.Gluten)]
+    [InlineData("Fındıksız bir tatlı", Alerjen.Kuruyemis)]
+    [InlineData("cevizsiz ve yumurtasız", Alerjen.Kuruyemis | Alerjen.Yumurta)]
+    [InlineData("", Alerjen.Yok)]
+    [InlineData(null, Alerjen.Yok)]
+    public void Istekten_Alerjenler_Uc_Durumlari_Tanir(string? istek, Alerjen beklenen)
+    {
+        Assert.Equal(beklenen, MenuAsistani.IstektenAlerjenler(istek));
+    }
+
     /// <summary>Gönderilen menüyü saklayan, istenen cevabı veren sahte servis.</summary>
     private class SahteAiService : IAiService
     {
