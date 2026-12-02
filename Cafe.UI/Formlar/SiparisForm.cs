@@ -344,7 +344,8 @@ public partial class SiparisForm : XtraForm
 
         try
         {
-            var rapor = new AdisyonRaporu(_siparis, lookUpPersonel.Text);
+            // Önizleme penceresi kapanınca rapor nesnesi de bırakılır.
+            using var rapor = new AdisyonRaporu(_siparis, lookUpPersonel.Text);
             RaporYardimcisi.Onizle(rapor, $"Adisyon - Masa {_siparis.Masa?.No}");
         }
         catch (Exception ex)

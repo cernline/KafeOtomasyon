@@ -52,7 +52,9 @@ public partial class RaporForm : XtraForm
         try
         {
             GunSonuOzeti ozet = _servis.GunSonu(gun);
-            RaporYardimcisi.Onizle(new GunSonuRaporu(ozet), $"Gün Sonu Raporu - {gun:dd.MM.yyyy}");
+            // Önizleme penceresi kapanınca rapor nesnesi de bırakılır.
+            using var rapor = new GunSonuRaporu(ozet);
+            RaporYardimcisi.Onizle(rapor, $"Gün Sonu Raporu - {gun:dd.MM.yyyy}");
         }
         catch (Exception ex)
         {
