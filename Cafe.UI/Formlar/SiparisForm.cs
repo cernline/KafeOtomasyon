@@ -377,10 +377,17 @@ public partial class SiparisForm : XtraForm
             MenuAsistaniSonucu sonuc = await YapayZekaBekleme.CalistirAsync(groupAsistan, btnOner,
                 () => asistan.OneriAlAsync(istek, haric), "Menüye bakılıyor...");
 
+            // Cevap beklenirken form kapatıldıysa yazılacak ekran kalmamıştır.
+            if (IsDisposed)
+                return;
+
             OnerileriGoster(sonuc);
         }
         catch (Exception ex)
         {
+            if (IsDisposed)
+                return;
+
             HataGoster("Öneri alınamadı.", ex);
         }
     }

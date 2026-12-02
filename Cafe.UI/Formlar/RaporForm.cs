@@ -173,10 +173,18 @@ public partial class RaporForm : XtraForm
             RaporAsistaniSonucu sonuc = await YapayZekaBekleme.CalistirAsync(this, btnSor,
                 () => asistan.CevaplaAsync(soru, DateTime.Today), "Soru inceleniyor...");
 
+            // Cevap beklenirken form kapatıldıysa yazılacak ekran kalmamıştır.
+            if (IsDisposed)
+                return;
+
             CevabiGoster(sonuc);
         }
         catch (Exception ex)
         {
+            // Form kapanınca veritabanı bağlantısı da kapanır; yarıda kalan soru hata olarak gösterilmez.
+            if (IsDisposed)
+                return;
+
             XtraMessageBox.Show("Soru cevaplanamadı.\n\n" + ex.Message, "Hata",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
