@@ -96,6 +96,18 @@ public class ModelTests
         Assert.Throws<ArgumentOutOfRangeException>(() => kupon.Oran = 1.5m);
     }
 
+    [Theory]
+    [InlineData("YENİ10", "YENI10")]
+    [InlineData("yeni10", "YENI10")]
+    [InlineData("ılık25", "ILIK25")]
+    [InlineData(" İndirim20 ", "INDIRIM20")]
+    public void Kupon_Kodu_Turkce_I_Harfleri_Duz_I_Olarak_Saklanir(string yazilan, string beklenen)
+    {
+        var kupon = new Kupon { Kod = yazilan };
+
+        Assert.Equal(beklenen, kupon.Kod);
+    }
+
     [Fact]
     public void Musteri_Telefonu_Cok_Kisaysa_Hata_Verir()
     {

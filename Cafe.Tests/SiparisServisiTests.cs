@@ -246,6 +246,20 @@ public class SiparisServisiTests : IDisposable
         Assert.Equal(90, siparis.Toplam);
     }
 
+    [Fact]
+    public void Icinde_Turkce_I_Olan_Kodla_Kaydedilen_Kupon_Uygulanabilir()
+    {
+        // Kupon ekranında "YENİ10" yazılan kod ile sipariş ekranında yazılan kod aynı biçime gelmeli.
+        _db.Context.Kuponlar.Add(new Kupon { Kod = "YENİ10", Oran = 0.10m, BitisTarihi = _saat.AddDays(30) });
+        _db.Context.SaveChanges();
+        Siparis siparis = _servis.SiparisAc(_masaId, _personelId);
+        _servis.KalemEkle(siparis.Id, UrunId("Americano"), 1);
+
+        _servis.KuponUygula(siparis.Id, "yeni10");
+
+        Assert.Equal(90, siparis.Toplam);
+    }
+
     // ---- Hesap isteme ----
 
     [Fact]

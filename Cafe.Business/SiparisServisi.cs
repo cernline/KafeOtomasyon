@@ -130,8 +130,7 @@ public class SiparisServisi
         OdemeAlinmamisOlmali(siparis);
 
         // Türkçe ayarda "i" büyük harfe "İ" olarak çevrilebiliyor, kodlar ise düz "I" ile kayıtlı.
-        string kod = (kuponKodu ?? string.Empty).Trim().ToUpperInvariant()
-            .Replace('İ', 'I').Replace('ı', 'I');
+        string kod = Kupon.KoduDuzenle(kuponKodu);
         Kupon? kupon = _context.Kuponlar.FirstOrDefault(k => k.Kod == kod);
 
         if (kupon == null)

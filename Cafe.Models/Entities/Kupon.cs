@@ -18,8 +18,17 @@ public class Kupon : IPasiflestirilebilir
         {
             if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("Kupon kodu boş olamaz.", nameof(value));
-            _kod = value.Trim().ToUpperInvariant();
+            _kod = KoduDuzenle(value);
         }
+    }
+
+    /// <summary>
+    /// Kodu saklanan biçime getirir: boşluklar atılır, büyük harfe çevrilir, Türkçe "İ" ve "ı"
+    /// düz "I" yapılır. Kupon kaydedilirken de aranırken de aynı metot kullanılır.
+    /// </summary>
+    public static string KoduDuzenle(string? kod)
+    {
+        return (kod ?? string.Empty).Trim().ToUpperInvariant().Replace('İ', 'I').Replace('ı', 'I');
     }
 
     /// <summary>İndirim oranı; 0'dan büyük, en fazla 1 olmalı.</summary>
