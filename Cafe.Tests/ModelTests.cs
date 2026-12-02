@@ -94,6 +94,10 @@ public class ModelTests
 
         Assert.Throws<ArgumentOutOfRangeException>(() => kupon.Oran = 0);
         Assert.Throws<ArgumentOutOfRangeException>(() => kupon.Oran = 1.5m);
+        // %100 kuponda ödenecek tutar kalmaz ve sipariş kapatılamaz; bu yüzden kabul edilmez.
+        Assert.Throws<ArgumentOutOfRangeException>(() => kupon.Oran = 1);
+        kupon.Oran = 0.99m;
+        Assert.Equal(0.99m, kupon.Oran);
     }
 
     [Theory]

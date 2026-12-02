@@ -65,7 +65,7 @@ partial class KuponForm
             new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
         spinOran.Properties.IsFloatValue = false;
         spinOran.Properties.MaskSettings.Set("mask", "N0");
-        spinOran.Properties.MaxValue = new decimal(new int[] { 100, 0, 0, 0 });
+        spinOran.Properties.MaxValue = new decimal(new int[] { 99, 0, 0, 0 });
         spinOran.Properties.MinValue = new decimal(new int[] { 1, 0, 0, 0 });
         spinOran.Size = new Size(100, 22);
         spinOran.TabIndex = 3;
