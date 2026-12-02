@@ -14,9 +14,13 @@ namespace Cafe.UI.Formlar;
 /// </summary>
 public partial class BaseCrudForm : XtraForm
 {
+    // "Yeni"ye basılıp alanlar boşaltıldıysa true; o sırada listede seçili kayıt yok sayılır.
+    private bool _yeniKayit;
+
     public BaseCrudForm()
     {
         InitializeComponent();
+        gridViewKayitlar.RowClick += gridViewKayitlar_RowClick;
     }
 
     // ---- Alt formların dolduracağı metotlar ----
@@ -46,7 +50,7 @@ public partial class BaseCrudForm : XtraForm
     }
 
     /// <summary>Listede seçili satırdaki nesne.</summary>
-    protected object? SeciliKayit => gridViewKayitlar.GetFocusedRow();
+    protected object? SeciliKayit => _yeniKayit ? null : gridViewKayitlar.GetFocusedRow();
 
     // ---- Ortak akış ----
 
@@ -64,6 +68,7 @@ public partial class BaseCrudForm : XtraForm
         try
         {
             VerileriYukle();
+            _yeniKayit = false;
             KaydiGoster(SeciliKayit);
         }
         catch (Exception ex)
@@ -78,11 +83,24 @@ public partial class BaseCrudForm : XtraForm
         if (DesignMode)
             return;
 
+        _yeniKayit = false;
+        KaydiGoster(SeciliKayit);
+    }
+
+    /// <summary>"Yeni"den sonra aynı satıra tıklanırsa odak değişmez; kayıt yine de alanlara gelsin.</summary>
+    private void gridViewKayitlar_RowClick(object sender, DevExpress.XtraGrid.Views.Grid.RowClickEventArgs e)
+    {
+        if (!_yeniKayit)
+            return;
+
+        _yeniKayit = false;
         KaydiGoster(SeciliKayit);
     }
 
     private void btnYeni_Click(object sender, EventArgs e)
     {
+        // Listede odak eski satırda kalır; alanlar boşken "Sil" o satırı silmesin diye işaretlenir.
+        _yeniKayit = true;
         gridViewKayitlar.ClearSelection();
         KaydiGoster(null);
     }
