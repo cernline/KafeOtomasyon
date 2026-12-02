@@ -53,6 +53,22 @@ public class SiparisServisi
         return siparis;
     }
 
+    /// <summary>
+    /// Boş masada siparişi açar ve ilk ürünü ekler. İkisi tek transaction içindedir:
+    /// ürün eklenemezse (stok yetersiz gibi) sipariş de açılmaz, masa boş kalır.
+    /// </summary>
+    public Siparis SiparisAcVeKalemEkle(int masaId, int personelId, int? musteriId, int urunId, int adet)
+    {
+        using var transaction = _context.Database.BeginTransaction();
+
+        Siparis siparis = SiparisAc(masaId, personelId, musteriId);
+        KalemiHazirla(siparis.Id, urunId, adet);
+
+        _context.SaveChanges();
+        transaction.Commit();
+        return siparis;
+    }
+
     /// <summary>Masanın devam eden (Acik ya da HesapIstendi) siparişini getirir; yoksa null.</summary>
     public Siparis? AcikSiparisGetir(int masaId)
     {
@@ -75,14 +91,24 @@ public class SiparisServisi
     /// </summary>
     public SiparisKalemi KalemEkle(int siparisId, int urunId, int adet)
     {
+        using var transaction = _context.Database.BeginTransaction();
+
+        SiparisKalemi kalem = KalemiHazirla(siparisId, urunId, adet);
+
+        _context.SaveChanges();
+        transaction.Commit();
+        return kalem;
+    }
+
+    /// <summary>Kalemi siparişe ekler ve stoğu düşer ama kaydetmez; çağıran metot kaydeder.</summary>
+    private SiparisKalemi KalemiHazirla(int siparisId, int urunId, int adet)
+    {
         Siparis siparis = SiparisGetir(siparisId);
         KalemDegisebilirMi(siparis);
 
         Urun? urun = _context.Urunler.Find(urunId);
         if (urun == null || !urun.Aktif)
             throw new InvalidOperationException("Ürün bulunamadı ya da satışta değil.");
-
-        using var transaction = _context.Database.BeginTransaction();
 
         _stokServisi.SatisIcinDus(urunId, adet, siparis);
 
@@ -95,9 +121,6 @@ public class SiparisServisi
         };
         siparis.Kalemler.Add(kalem);
         _indirimServisi.TutarlariHesapla(siparis);
-
-        _context.SaveChanges();
-        transaction.Commit();
         return kalem;
     }
 

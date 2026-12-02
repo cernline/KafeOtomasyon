@@ -246,8 +246,10 @@ public partial class SiparisForm : XtraForm
                 if (lookUpPersonel.EditValue == null)
                     throw new ArgumentException("Siparişi açmak için garson seçin.");
 
+                // Sipariş ilk ürünle birlikte açılır; ürün eklenemezse masada boş sipariş kalmaz.
                 int? musteriId = lookUpMusteri.EditValue == null ? null : (int)lookUpMusteri.EditValue;
-                _siparis = _servis.SiparisAc(_masaId, (int)lookUpPersonel.EditValue, musteriId);
+                _siparis = _servis.SiparisAcVeKalemEkle(_masaId, (int)lookUpPersonel.EditValue, musteriId, urunId, adet);
+                return;
             }
 
             _servis.KalemEkle(_siparis.Id, urunId, adet);

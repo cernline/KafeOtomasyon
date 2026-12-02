@@ -133,6 +133,32 @@ public class SiparisServisiTests : IDisposable
         Assert.Throws<InvalidOperationException>(() => _servis.KalemEkle(siparis.Id, cay.Id, 1));
     }
 
+    [Fact]
+    public void Ilk_Urun_Eklenemezse_Siparis_Acilmaz_Ve_Masa_Bos_Kalir()
+    {
+        // Stok 1000 Latte'ye yetmez; sipariş açılıp boş kalmamalı.
+        Assert.Throws<YetersizStokException>(
+            () => _servis.SiparisAcVeKalemEkle(_masaId, _personelId, null, UrunId("Latte"), 1000));
+
+        _db.Context.ChangeTracker.Clear();
+        Assert.Empty(_db.Context.Siparisler.Where(s => s.MasaId == _masaId));
+        Assert.Equal(MasaDurumu.Bos, _db.Context.Masalar.Find(_masaId)!.Durum);
+        Assert.Null(_servis.AcikSiparisGetir(_masaId));
+    }
+
+    [Fact]
+    public void Siparis_Ilk_Urunle_Birlikte_Acilir()
+    {
+        Siparis siparis = _servis.SiparisAcVeKalemEkle(_masaId, _personelId, null, UrunId("Americano"), 2);
+
+        _db.Context.ChangeTracker.Clear();
+        Siparis kayitli = _servis.AcikSiparisGetir(_masaId)!;
+        Assert.Equal(siparis.Id, kayitli.Id);
+        Assert.Equal(2, Assert.Single(kayitli.Kalemler).Adet);
+        Assert.Equal(200, kayitli.Toplam);
+        Assert.Equal(MasaDurumu.Dolu, kayitli.Masa!.Durum);
+    }
+
     // ---- İptal ----
 
     [Fact]
