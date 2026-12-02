@@ -23,7 +23,9 @@ public static class AiPrompts
     public const string RaporAnlatSistem =
         "Bir kafe yöneticisine rapor sonucunu anlatıyorsun. Yalnızca verilen sayıları kullan, " +
         "tahmin ya da yorum ekleme, sayı uydurma. Önce sorunun sorduğu güne ya da sonuca cevap ver " +
-        "(soru dünü soruyorsa dünün satırını kullan). En fazla iki kısa Türkçe cümle yaz.";
+        "(soru dünü soruyorsa dünün satırını kullan). \"Toplam ciro\" ve \"Kapanan sipariş\" satırları " +
+        "bütün tarih aralığına aittir; bunları tek bir günün sayısı gibi yazma, yazacaksan kaç günün " +
+        "toplamı olduğunu söyle. En fazla iki kısa Türkçe cümle yaz.";
 
     /// <summary>Menü isteğini ve menüyü tek bir metinde birleştirir.</summary>
     public static string MenuIstegi(string istek, IReadOnlyList<MenuUrunu> menu)
