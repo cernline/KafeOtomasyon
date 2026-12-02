@@ -89,6 +89,18 @@ public class YedekServisTests
     }
 
     [Theory]
+    [InlineData("En çok hangi saatte sipariş geliyor?", RaporTuru.SaatlikYogunluk)]
+    [InlineData("En çok yoğunluk ne zaman oluyor?", RaporTuru.SaatlikYogunluk)]
+    [InlineData("Bu hafta en çok ciro hangi gündü?", RaporTuru.GunlukCiro)]
+    [InlineData("En çok satan ürün hangisi?", RaporTuru.EnCokSatan)]
+    public async Task Yedek_Servis_En_Cok_Kelimesine_En_Son_Bakar(string soru, RaporTuru tur)
+    {
+        var sonuc = await new YedekAiService().RaporNiyetiBelirleAsync(soru);
+
+        Assert.Equal(tur, sonuc.Deger.Tur);
+    }
+
+    [Theory]
     [InlineData("Bu hafta kaç çay sattık?")]       // "çay" içindeki "ay" bir ay demek değildir
     [InlineData("Saray tatlısı kaç tane gitti?")]
     public async Task Yedek_Servis_Kelime_Icindeki_Ay_Hecesini_Ay_Saymaz(string soru)
