@@ -20,7 +20,7 @@ classDiagram
         +int HazirlamaSuresi
         +Alerjen Alerjenler
         +List~UrunMalzeme~ Receteler
-        +UrunTipi Tip*
+        +UrunTipi Tip
         +DetayMetni()* string
         +TahminiHazirlikDk(int adet) int
     }
@@ -163,7 +163,7 @@ classDiagram
     IAiService <|.. YedekAiService
     IAiService <|.. YedekliAiService
     YedekliAiService o-- IAiService : asıl ve yedek
-    IAiService ..> AiSonucu~T~
+    IAiService ..> AiSonucu
     MenuAsistani --> IAiService
     RaporAsistani --> IAiService
 ```
@@ -208,9 +208,9 @@ classDiagram
         Silindi
         Pasiflestirildi
     }
-    IRepository~T~ <|.. Repository~T~
-    CrudController~T~ --> IRepository~T~
-    CrudController~T~ ..> SilmeSonucu
+    IRepository <|.. Repository
+    CrudController --> IRepository
+    CrudController ..> SilmeSonucu
 ```
 
 Silinmesi de pasif yapılması da yasak olan durumlarda (aktif ürünü olan kategori, aktif bir ürünün reçetesindeki malzeme, boş olmayan masa) `Sil` metodu `SilmeEngellendiException` fırlatır.
@@ -235,10 +235,12 @@ classDiagram
     BaseCrudForm <|-- MusteriForm
     BaseCrudForm <|-- PersonelForm
     BaseCrudForm <|-- MasaForm
-    class CrudController~T~
-    KategoriForm --> CrudController~T~ : T = Kategori
-    UrunForm --> CrudController~T~ : T = Urun
-    MalzemeForm --> CrudController~T~ : T = Malzeme
+    class CrudController~T~ {
+        +Sil(T kayit) SilmeSonucu
+    }
+    KategoriForm --> CrudController : Kategori
+    UrunForm --> CrudController : Urun
+    MalzemeForm --> CrudController : Malzeme
 ```
 
 Şemada üç formun `CrudController` bağlantısı gösterildi, diğer dördü de aynı şekildedir.
