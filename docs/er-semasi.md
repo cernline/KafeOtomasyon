@@ -2,6 +2,8 @@
 
 Veritabanında 12 tablo var. Şema EF Core migration'ları ile oluşturuluyor (`Cafe.Data/Migrations`).
 
+Şemada sınıf adları kullanıldı. Veritabanındaki tablo adları bunların çoğuludur: `Kategoriler`, `Urunler`, `Malzemeler`, `UrunMalzemeleri`, `Masalar`, `Personeller`, `Musteriler`, `Kuponlar`, `Siparisler`, `SiparisKalemleri`, `Odemeler`, `StokHareketleri`.
+
 ```mermaid
 erDiagram
     Kategori ||--o{ Urun : "icerir"
@@ -121,7 +123,7 @@ erDiagram
 - **Siparis - SiparisKalemi / Odeme (1-N):** bir siparişte birden fazla ürün satırı ve birden fazla ödeme olabilir.
 - **Masa, Personel, Musteri, Kupon - Siparis (1-N):** müşteri ve kupon isteğe bağlıdır (boş olabilir).
 
-`Urun` tablosu `Icecek`, `Yemek` ve `Tatli` sınıflarının üçünü de tutar; hangisi olduğu `UrunTipi` sütunundan anlaşılır. `Boy` ve `SicakMi` yalnızca içeceklerde doludur.
+`Urun` tablosu `Icecek`, `Yemek` ve `Tatli` sınıflarının üçünü de tutar; hangisi olduğu `UrunTipi` sütunundan anlaşılır. `Boy` ve `SicakMi` yalnızca içeceklerde doludur. Sınıfların kendisi için: [sinif-semasi.md](sinif-semasi.md)
 
 ## Silme kuralları
 
