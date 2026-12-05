@@ -345,13 +345,26 @@ public partial class SiparisForm : XtraForm
         try
         {
             // Önizleme penceresi kapanınca rapor nesnesi de bırakılır.
-            using var rapor = new AdisyonRaporu(_siparis, lookUpPersonel.Text);
+            using var rapor = new AdisyonRaporu(_siparis, GarsonAdi());
             RaporYardimcisi.Onizle(rapor, $"Adisyon - Masa {_siparis.Masa?.No}");
         }
         catch (Exception ex)
         {
             HataGoster("Adisyon hazırlanamadı.", ex);
         }
+    }
+
+    /// <summary>
+    /// Siparişi açan garsonun adı. Garson sonradan pasif yapıldıysa seçim kutusunda
+    /// görünmez, bu yüzden ad kutudan değil veritabanından okunur.
+    /// </summary>
+    private string GarsonAdi()
+    {
+        if (_siparis == null)
+            return lookUpPersonel.Text;
+
+        Personel? garson = _context.Personeller.Find(_siparis.PersonelId);
+        return garson == null ? lookUpPersonel.Text : garson.Ad;
     }
 
     // ---------- Menü asistanı ----------
